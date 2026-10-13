@@ -1,0 +1,111 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "asw_stclq"
+version = "0.1.1"
+description = "asw_stclq: an open-source toolkit for the co-location quotient family with calibrated inference and scalable computation"
+readme = "README.md"
+requires-python = ">=3.9"
+license = "MIT"
+license-files = ["LICENSE"]
+keywords = [
+    "co-location quotient",
+    "spatial association",
+    "point pattern analysis",
+    "permutation test",
+    "fuzzy neighbourhood",
+    "spatial statistics",
+    "GIS",
+]
+authors = [
+    { name = "Xibo Wu" },
+    { name = "Junqiang Wu" },
+]
+maintainers = [
+    { name = "Xibo Wu" },
+]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Science/Research",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.9",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Scientific/Engineering :: GIS",
+    "Topic :: Scientific/Engineering :: Mathematics",
+]
+
+# Hard dependencies: the core estimators and statistical inference need only these three
+dependencies = [
+    "numpy>=1.23",
+    "pandas>=1.5",
+    "scipy>=1.9",
+]
+
+[project.optional-dependencies]
+# Accelerated backend (JIT compilation of the sparse permutation engine) - strongly recommended
+fast = [
+    "numba>=0.57",
+    "joblib>=1.2",
+]
+# Plotting and network visualisation
+plot = [
+    "matplotlib>=3.6",
+    "networkx>=2.8",
+]
+# scikit-learn interface (fit/transform/predict)
+sklearn = [
+    "scikit-learn>=1.1",
+]
+# Geographic data I/O
+geo = [
+    "geopandas>=0.12",
+]
+# Extra table formats. Parquet needs an engine; CSV/TSV/GeoJSON/NPZ need nothing.
+io = [
+    "pyarrow>=10",
+]
+# Interactive GUI (Streamlit) — see app/
+gui = [
+    "streamlit>=1.31",
+    "numba>=0.57",
+    "joblib>=1.2",
+    "matplotlib>=3.6",
+]
+# Development and testing
+dev = [
+    "pytest>=7.0",
+    "pytest-cov>=4.0",
+    "matplotlib>=3.6",
+]
+# Install the commonly used combination in one go
+all = [
+    "asw_stclq[fast,plot,sklearn,io]",
+]
+
+[project.scripts]
+asw-stclq = "asw_stclq.__main__:main"
+
+[project.urls]
+Homepage = "https://github.com/WuxbPy/asw_stclq"
+Repository = "https://github.com/WuxbPy/asw_stclq"
+Documentation = "https://github.com/WuxbPy/asw_stclq#readme"
+"Bug Tracker" = "https://github.com/WuxbPy/asw_stclq/issues"
+
+[tool.setuptools]
+package-dir = { "" = "src" }
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+filterwarnings = [
+    "error::RuntimeWarning",
+]

@@ -1,0 +1,32 @@
+{
+  "type_names": {
+    "1": "Burglary",
+    "2": "Robbery",
+    "3": "Theft",
+    "4": "Vehicle Crime"
+  },
+  "source": "UK Police Data",
+  "region": "Avon and Somerset Constabulary",
+  "region_name": "Avon and Somerset Constabulary",
+  "n_points": 139001,
+  "n_types": 4,
+  "n_periods": 12,
+  "n_attributes": 3,
+  "attribute_names": [
+    "severity",
+    "time_of_day",
+    "area_type"
+  ],
+  "attribute_types": [
+    "continuous",
+    "categorical",
+    "categorical"
+  ],
+  "export_date": "2026-02-17 21:47:36",
+  "coord_bounds": {
+    "lon_min": -5.08852,
+    "lon_max": 1.739399,
+    "lat_min": 50.140022,
+    "lat_max": 54.958774
+  }
+}
