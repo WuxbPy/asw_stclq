@@ -1,0 +1,84 @@
+{
+  "hour_bandwidth_silverman": 0.39096494549936656,
+  "rho_full": {
+    "bandwidth": 500.0,
+    "kbar": 2777.657669479574,
+    "rho": 0.0033624845134504746
+  },
+  "descriptive": {
+    "n_full": 826073,
+    "n_case": 100000,
+    "type_counts": {
+      "Homicide": 645,
+      "Criminal Sexual Assault": 1583,
+      "Robbery": 9232,
+      "Aggravated Assault": 5877,
+      "Aggravated Battery": 7446,
+      "Burglary": 10296,
+      "Theft": 53083,
+      "Motor Vehicle Theft": 11374,
+      "Arson": 464
+    },
+    "type_pct": {
+      "Homicide": 0.645,
+      "Criminal Sexual Assault": 1.583,
+      "Robbery": 9.232,
+      "Aggravated Assault": 5.877,
+      "Aggravated Battery": 7.446,
+      "Burglary": 10.296,
+      "Theft": 53.083,
+      "Motor Vehicle Theft": 11.374,
+      "Arson": 0.464
+    },
+    "location_type_pct": {
+      "residence": 27.79,
+      "street": 37.39,
+      "parking": 6.78,
+      "school": 0.94,
+      "commercial": 17.98,
+      "transit": 2.16,
+      "other": 6.95
+    },
+    "arrest_pct": 9.5,
+    "domestic_pct": 7.11,
+    "hour_mean": 13.014
+  },
+  "mc_runtime_s": {
+    "noattr": 530.5,
+    "attr": 653.57
+  },
+  "rho_within_threshold_upto_m": 800,
+  "performance": [
+    {
+      "model": "ASW-STCLQ global (JIT+parallel)",
+      "n_points": 826073,
+      "seconds": 214.87,
+      "throughput": 3844.5
+    },
+    {
+      "model": "ASW-STCLQ local (JIT+parallel)",
+      "n_points": 826073,
+      "seconds": 234.61,
+      "throughput": 3521.0
+    },
+    {
+      "model": "ASW-STCLQ global (JIT+parallel)",
+      "n_points": 100000,
+      "seconds": 1.75,
+      "throughput": 57002.7
+    },
+    {
+      "model": "ASW-STCLQ global (JIT+parallel)",
+      "n_points": 300000,
+      "seconds": 25.79,
+      "throughput": 11634.4
+    },
+    {
+      "model": "ASW-STCLQ global (JIT+parallel)",
+      "n_points": 600000,
+      "seconds": 115.49,
+      "throughput": 5195.3
+    }
+  ],
+  "elapsed_sec": 2321.8
+}

@@ -1,0 +1,33 @@
+﻿variant,source,target,MC_CLQ
+attr,Burglary,Burglary,1.1196639089355704
+attr,Burglary,Robbery,0.8312281616854169
+attr,Burglary,Theft,0.9971556481470983
+attr,Burglary,Vehicle Crime,1.0013676926346853
+attr,Robbery,Burglary,0.9912968132979952
+attr,Robbery,Robbery,1.321699956493155
+attr,Robbery,Theft,0.9841141222039411
+attr,Robbery,Vehicle Crime,1.0623852129789113
+attr,Theft,Burglary,0.9733000622381323
+attr,Theft,Robbery,0.8054633797967587
+attr,Theft,Theft,1.0125521097250647
+attr,Theft,Vehicle Crime,0.9547676647056554
+attr,Vehicle Crime,Burglary,1.0237805476613258
+attr,Vehicle Crime,Robbery,0.9107765782266882
+attr,Vehicle Crime,Theft,1.0000626382573785
+attr,Vehicle Crime,Vehicle Crime,1.0170811200956151
+noattr,Burglary,Burglary,0.9964069099088925
+noattr,Burglary,Robbery,0.9848341785645052
+noattr,Burglary,Theft,1.001181998630279
+noattr,Burglary,Vehicle Crime,0.9953253381044611
+noattr,Robbery,Burglary,0.9990280428255129
+noattr,Robbery,Robbery,0.9810058812069616
+noattr,Robbery,Theft,1.001114039458401
+noattr,Robbery,Vehicle Crime,0.9954832909832361
+noattr,Theft,Burglary,0.9975530891483366
+noattr,Theft,Robbery,0.9833134297442374
+noattr,Theft,Theft,1.0011813838117765
+noattr,Theft,Vehicle Crime,0.9949667868646112
+noattr,Vehicle Crime,Burglary,0.9979849790135538
+noattr,Vehicle Crime,Robbery,0.9839620590728103
+noattr,Vehicle Crime,Theft,1.001254642466024
+noattr,Vehicle Crime,Vehicle Crime,0.993383532476469

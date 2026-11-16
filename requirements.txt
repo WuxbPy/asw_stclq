@@ -1,0 +1,15 @@
+# ASW-STCLQ 参考实现 —— Python 依赖
+#
+# 论文测试环境：Python 3.10.21 / Linux x86_64 / 24 核 CPU（无 GPU）
+# 安装： pip install -r requirements.txt
+#
+# 说明：scikit-learn 并非核心计算所必需（ASW_STCLQ.py 在缺失时自动降级），
+#       但为保持与论文环境一致仍列出。
+
+numpy==2.2.6
+scipy==1.15.3
+pandas==2.3.3
+numba==0.67.0
+joblib==1.6.0
+matplotlib==3.10.9
+scikit-learn==1.7.2

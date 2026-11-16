@@ -1,0 +1,15 @@
+[Parallel(n_jobs=20)]: Using backend LokyBackend with 20 concurrent workers.
+[Parallel(n_jobs=20)]: Done  32 tasks      | elapsed:   18.0s
+[Parallel(n_jobs=20)]: Done 122 tasks      | elapsed:   23.3s
+[Parallel(n_jobs=20)]: Done 248 tasks      | elapsed:   32.0s
+[Parallel(n_jobs=20)]: Done 410 tasks      | elapsed:   42.5s
+[Parallel(n_jobs=20)]: Done 608 tasks      | elapsed:   57.9s
+[Parallel(n_jobs=20)]: Done 842 tasks      | elapsed:  1.3min
+[Parallel(n_jobs=20)]: Done 1000 out of 1000 | elapsed:  1.6min finished
+ theta  rej_silverman  rej_scott  rej_loo_cv  rej_knn20  rej_knn5  rej_oracle_bw  rej_clq_oracle  rej_clq_full  rej_clq_coarse  bw_silverman  bw_scott  bw_loo_cv  bw_knn20  bw_knn5  bw_oracle_bw  coarse_hit
+   0.0          0.080      0.080       0.075      0.055     0.055          0.060           0.030         0.070           0.045         0.745     0.877      0.171     0.336    0.069           0.3       0.305
+   0.5          0.500      0.425       0.630      0.695     0.420          0.705           0.470         0.160           0.340         0.745     0.878      0.173     0.317    0.065           0.3       0.740
+   1.0          0.635      0.545       0.895      0.905     0.640          0.905           0.845         0.245           0.675         0.743     0.875      0.163     0.301    0.062           0.3       0.860
+   1.5          0.585      0.505       0.925      0.920     0.760          0.915           0.875         0.320           0.715         0.737     0.868      0.157     0.287    0.058           0.3       0.840
+   2.0          0.430      0.335       0.915      0.905     0.720          0.905           0.910         0.335           0.810         0.732     0.863      0.148     0.271    0.054           0.3       0.840
+elapsed 97s

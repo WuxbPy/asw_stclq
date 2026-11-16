@@ -1,0 +1,32 @@
+{
+  "type_names": {
+    "1": "Burglary",
+    "2": "Robbery",
+    "3": "Theft",
+    "4": "Vehicle Crime"
+  },
+  "source": "UK Police Data",
+  "region": "City of London Police",
+  "region_name": "City of London Police",
+  "n_points": 15776,
+  "n_types": 4,
+  "n_periods": 12,
+  "n_attributes": 3,
+  "attribute_names": [
+    "severity",
+    "time_of_day",
+    "area_type"
+  ],
+  "attribute_types": [
+    "continuous",
+    "categorical",
+    "categorical"
+  ],
+  "export_date": "2026-02-17 21:48:37",
+  "coord_bounds": {
+    "lon_min": -2.263772,
+    "lon_max": 0.14676,
+    "lat_min": 51.492223,
+    "lat_max": 53.487206
+  }
+}

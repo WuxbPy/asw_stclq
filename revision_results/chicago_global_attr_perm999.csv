@@ -1,0 +1,82 @@
+﻿source,target,MC_CLQ,p_attract,p_fdr,sig_fdr
+Homicide,Homicide,1.8305,0.001,0.0027,True
+Homicide,Criminal Sexual Assault,0.9617,0.914,1.0,False
+Homicide,Robbery,1.4797,0.001,0.0027,True
+Homicide,Aggravated Assault,1.2089,0.001,0.0027,True
+Homicide,Aggravated Battery,1.4675,0.001,0.0027,True
+Homicide,Burglary,0.9351,1.0,1.0,False
+Homicide,Theft,0.7766,1.0,1.0,False
+Homicide,Motor Vehicle Theft,1.2431,0.001,0.0027,True
+Homicide,Arson,1.3192,0.001,0.0027,True
+Criminal Sexual Assault,Homicide,0.748,1.0,1.0,False
+Criminal Sexual Assault,Criminal Sexual Assault,1.1798,0.001,0.0027,True
+Criminal Sexual Assault,Robbery,0.931,1.0,1.0,False
+Criminal Sexual Assault,Aggravated Assault,0.799,1.0,1.0,False
+Criminal Sexual Assault,Aggravated Battery,0.8807,1.0,1.0,False
+Criminal Sexual Assault,Burglary,0.9173,1.0,1.0,False
+Criminal Sexual Assault,Theft,1.1071,0.001,0.0027,True
+Criminal Sexual Assault,Motor Vehicle Theft,0.8101,1.0,1.0,False
+Criminal Sexual Assault,Arson,0.8089,1.0,1.0,False
+Robbery,Homicide,1.0928,0.02,0.045,True
+Robbery,Criminal Sexual Assault,0.884,1.0,1.0,False
+Robbery,Robbery,1.2211,0.001,0.0027,True
+Robbery,Aggravated Assault,0.863,1.0,1.0,False
+Robbery,Aggravated Battery,0.9929,0.705,1.0,False
+Robbery,Burglary,0.7892,1.0,1.0,False
+Robbery,Theft,1.0113,0.002,0.0052,True
+Robbery,Motor Vehicle Theft,1.0489,0.001,0.0027,True
+Robbery,Arson,0.9,0.977,1.0,False
+Aggravated Assault,Homicide,1.2153,0.001,0.0027,True
+Aggravated Assault,Criminal Sexual Assault,1.0327,0.123,0.2622,False
+Aggravated Assault,Robbery,1.1748,0.001,0.0027,True
+Aggravated Assault,Aggravated Assault,1.0978,0.001,0.0027,True
+Aggravated Assault,Aggravated Battery,1.2253,0.001,0.0027,True
+Aggravated Assault,Burglary,0.971,0.996,1.0,False
+Aggravated Assault,Theft,0.9192,1.0,1.0,False
+Aggravated Assault,Motor Vehicle Theft,1.0439,0.001,0.0027,True
+Aggravated Assault,Arson,1.0683,0.091,0.1992,False
+Aggravated Battery,Homicide,1.388,0.001,0.0027,True
+Aggravated Battery,Criminal Sexual Assault,1.0709,0.008,0.0185,True
+Aggravated Battery,Robbery,1.2715,0.001,0.0027,True
+Aggravated Battery,Aggravated Assault,1.1528,0.001,0.0027,True
+Aggravated Battery,Aggravated Battery,1.3731,0.001,0.0027,True
+Aggravated Battery,Burglary,0.9771,0.987,1.0,False
+Aggravated Battery,Theft,0.8613,1.0,1.0,False
+Aggravated Battery,Motor Vehicle Theft,1.0865,0.001,0.0027,True
+Aggravated Battery,Arson,1.1431,0.006,0.0143,True
+Burglary,Homicide,0.8526,1.0,1.0,False
+Burglary,Criminal Sexual Assault,1.0754,0.006,0.0143,True
+Burglary,Robbery,0.9744,0.988,1.0,False
+Burglary,Aggravated Assault,0.8807,1.0,1.0,False
+Burglary,Aggravated Battery,0.942,1.0,1.0,False
+Burglary,Burglary,1.2486,0.001,0.0027,True
+Burglary,Theft,0.9998,0.513,1.0,False
+Burglary,Motor Vehicle Theft,0.8949,1.0,1.0,False
+Burglary,Arson,0.978,0.654,1.0,False
+Theft,Homicide,0.444,1.0,1.0,False
+Theft,Criminal Sexual Assault,0.8137,1.0,1.0,False
+Theft,Robbery,0.7828,1.0,1.0,False
+Theft,Aggravated Assault,0.5227,1.0,1.0,False
+Theft,Aggravated Battery,0.5206,1.0,1.0,False
+Theft,Burglary,0.6269,1.0,1.0,False
+Theft,Theft,1.3158,0.001,0.0027,True
+Theft,Motor Vehicle Theft,0.6775,1.0,1.0,False
+Theft,Arson,0.5279,1.0,1.0,False
+Motor Vehicle Theft,Homicide,1.0416,0.152,0.3157,False
+Motor Vehicle Theft,Criminal Sexual Assault,0.8727,1.0,1.0,False
+Motor Vehicle Theft,Robbery,1.1901,0.001,0.0027,True
+Motor Vehicle Theft,Aggravated Assault,0.8701,1.0,1.0,False
+Motor Vehicle Theft,Aggravated Battery,0.9625,1.0,1.0,False
+Motor Vehicle Theft,Burglary,0.8224,1.0,1.0,False
+Motor Vehicle Theft,Theft,0.993,0.976,1.0,False
+Motor Vehicle Theft,Motor Vehicle Theft,1.1506,0.001,0.0027,True
+Motor Vehicle Theft,Arson,0.8903,0.982,1.0,False
+Arson,Homicide,1.2962,0.001,0.0027,True
+Arson,Criminal Sexual Assault,1.022,0.241,0.488,False
+Arson,Robbery,1.1974,0.001,0.0027,True
+Arson,Aggravated Assault,1.0441,0.004,0.0101,True
+Arson,Aggravated Battery,1.1875,0.001,0.0027,True
+Arson,Burglary,1.0539,0.001,0.0027,True
+Arson,Theft,0.9073,1.0,1.0,False
+Arson,Motor Vehicle Theft,1.044,0.001,0.0027,True
+Arson,Arson,1.3439,0.001,0.0027,True

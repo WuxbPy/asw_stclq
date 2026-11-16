@@ -1,0 +1,16 @@
+{
+  "noattr": {
+    "seconds": 2637.6,
+    "n_sig_fdr": 37,
+    "min_p": 0.001,
+    "min_p_fdr": 0.0026,
+    "n_at_floor": 31
+  },
+  "attr": {
+    "seconds": 3154.8,
+    "n_sig_fdr": 36,
+    "min_p": 0.001,
+    "min_p_fdr": 0.0027,
+    "n_at_floor": 30
+  }
+}

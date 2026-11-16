@@ -1,0 +1,2 @@
+== (1) Table 8 recomputed on the 50,000-record subset ==
+  full50k        street      n=  7818 D=-0.101 p_naive=1.000 p_cal=1.000

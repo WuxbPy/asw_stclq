@@ -1,0 +1,446 @@
+{
+  "flow": {
+    "n_records_raw": 7842937,
+    "n_points_kept": 826073,
+    "retention": 0.105327,
+    "drop_detail": {
+      "missing_coord": 88022,
+      "type_filtered": 1131156,
+      "year_filtered": 5797568,
+      "out_of_range": 118
+    }
+  },
+  "types": {
+    "n_types": 9,
+    "distribution": {
+      "Homicide": {
+        "count": 5350,
+        "share": 0.006476
+      },
+      "Criminal Sexual Assault": {
+        "count": 12857,
+        "share": 0.015564
+      },
+      "Robbery": {
+        "count": 75812,
+        "share": 0.091774
+      },
+      "Aggravated Assault": {
+        "count": 48526,
+        "share": 0.058743
+      },
+      "Aggravated Battery": {
+        "count": 62577,
+        "share": 0.075752
+      },
+      "Burglary": {
+        "count": 84476,
+        "share": 0.102262
+      },
+      "Theft": {
+        "count": 439646,
+        "share": 0.532212
+      },
+      "Motor Vehicle Theft": {
+        "count": 93144,
+        "share": 0.112755
+      },
+      "Arson": {
+        "count": 3685,
+        "share": 0.004461
+      }
+    },
+    "imbalance": {
+      "max_type": "Theft",
+      "min_type_nonzero": 3685,
+      "max_over_min_ratio": 119.3,
+      "theil_index": 0.679537
+    }
+  },
+  "attributes": {
+    "hour_distribution": {
+      "0": 40988,
+      "1": 25432,
+      "2": 22526,
+      "3": 19646,
+      "4": 16392,
+      "5": 14843,
+      "6": 16516,
+      "7": 21455,
+      "8": 27430,
+      "9": 32384,
+      "10": 33445,
+      "11": 34823,
+      "12": 46281,
+      "13": 40275,
+      "14": 43319,
+      "15": 46197,
+      "16": 46000,
+      "17": 48094,
+      "18": 48622,
+      "19": 45662,
+      "20": 43165,
+      "21": 40127,
+      "22": 39607,
+      "23": 32844
+    },
+    "n_unknown_hour": 0,
+    "location_type_distribution": {
+      "street": {
+        "count": 307823,
+        "share": 0.372634
+      },
+      "residence": {
+        "count": 227816,
+        "share": 0.275782
+      },
+      "commercial": {
+        "count": 149399,
+        "share": 0.180854
+      },
+      "other": {
+        "count": 58847,
+        "share": 0.071237
+      },
+      "parking": {
+        "count": 56080,
+        "share": 0.067887
+      },
+      "transit": {
+        "count": 18217,
+        "share": 0.022053
+      },
+      "school": {
+        "count": 7891,
+        "share": 0.009552
+      }
+    },
+    "arrest_distribution": {
+      "0": 747974,
+      "1": 78099
+    },
+    "domestic_distribution": {
+      "0": 766760,
+      "1": 59313
+    },
+    "location_by_type": {
+      "Homicide": {
+        "street": {
+          "count": 3257,
+          "share": 0.608785
+        },
+        "other": {
+          "count": 949,
+          "share": 0.177383
+        },
+        "residence": {
+          "count": 765,
+          "share": 0.142991
+        },
+        "commercial": {
+          "count": 186,
+          "share": 0.034766
+        },
+        "parking": {
+          "count": 168,
+          "share": 0.031402
+        },
+        "transit": {
+          "count": 24,
+          "share": 0.004486
+        },
+        "school": {
+          "count": 1,
+          "share": 0.000187
+        }
+      },
+      "Criminal Sexual Assault": {
+        "residence": {
+          "count": 8080,
+          "share": 0.628451
+        },
+        "other": {
+          "count": 1773,
+          "share": 0.137902
+        },
+        "street": {
+          "count": 1405,
+          "share": 0.109279
+        },
+        "commercial": {
+          "count": 747,
+          "share": 0.058101
+        },
+        "parking": {
+          "count": 523,
+          "share": 0.040678
+        },
+        "school": {
+          "count": 227,
+          "share": 0.017656
+        },
+        "transit": {
+          "count": 102,
+          "share": 0.007933
+        }
+      },
+      "Robbery": {
+        "street": {
+          "count": 50242,
+          "share": 0.662718
+        },
+        "commercial": {
+          "count": 9431,
+          "share": 0.1244
+        },
+        "residence": {
+          "count": 5552,
+          "share": 0.073234
+        },
+        "transit": {
+          "count": 3933,
+          "share": 0.051878
+        },
+        "parking": {
+          "count": 3788,
+          "share": 0.049966
+        },
+        "other": {
+          "count": 2658,
+          "share": 0.03506
+        },
+        "school": {
+          "count": 208,
+          "share": 0.002744
+        }
+      },
+      "Aggravated Assault": {
+        "street": {
+          "count": 22496,
+          "share": 0.463587
+        },
+        "residence": {
+          "count": 17148,
+          "share": 0.353378
+        },
+        "commercial": {
+          "count": 3928,
+          "share": 0.080946
+        },
+        "parking": {
+          "count": 2190,
+          "share": 0.04513
+        },
+        "other": {
+          "count": 1531,
+          "share": 0.03155
+        },
+        "transit": {
+          "count": 720,
+          "share": 0.014837
+        },
+        "school": {
+          "count": 513,
+          "share": 0.010572
+        }
+      },
+      "Aggravated Battery": {
+        "street": {
+          "count": 29520,
+          "share": 0.471739
+        },
+        "residence": {
+          "count": 23201,
+          "share": 0.370759
+        },
+        "commercial": {
+          "count": 3042,
+          "share": 0.048612
+        },
+        "other": {
+          "count": 2539,
+          "share": 0.040574
+        },
+        "parking": {
+          "count": 2461,
+          "share": 0.039328
+        },
+        "transit": {
+          "count": 1130,
+          "share": 0.018058
+        },
+        "school": {
+          "count": 684,
+          "share": 0.010931
+        }
+      },
+      "Burglary": {
+        "residence": {
+          "count": 65884,
+          "share": 0.779914
+        },
+        "commercial": {
+          "count": 10703,
+          "share": 0.126699
+        },
+        "other": {
+          "count": 6297,
+          "share": 0.074542
+        },
+        "street": {
+          "count": 552,
+          "share": 0.006534
+        },
+        "school": {
+          "count": 468,
+          "share": 0.00554
+        },
+        "parking": {
+          "count": 426,
+          "share": 0.005043
+        },
+        "transit": {
+          "count": 146,
+          "share": 0.001728
+        }
+      },
+      "Theft": {
+        "street": {
+          "count": 128774,
+          "share": 0.292904
+        },
+        "commercial": {
+          "count": 118077,
+          "share": 0.268573
+        },
+        "residence": {
+          "count": 99991,
+          "share": 0.227435
+        },
+        "other": {
+          "count": 39711,
+          "share": 0.090325
+        },
+        "parking": {
+          "count": 35347,
+          "share": 0.080399
+        },
+        "transit": {
+          "count": 12122,
+          "share": 0.027572
+        },
+        "school": {
+          "count": 5624,
+          "share": 0.012792
+        }
+      },
+      "Motor Vehicle Theft": {
+        "street": {
+          "count": 70771,
+          "share": 0.759802
+        },
+        "parking": {
+          "count": 10371,
+          "share": 0.111344
+        },
+        "residence": {
+          "count": 5722,
+          "share": 0.061432
+        },
+        "other": {
+          "count": 3089,
+          "share": 0.033164
+        },
+        "commercial": {
+          "count": 3059,
+          "share": 0.032842
+        },
+        "school": {
+          "count": 108,
+          "share": 0.001159
+        },
+        "transit": {
+          "count": 24,
+          "share": 0.000258
+        }
+      },
+      "Arson": {
+        "residence": {
+          "count": 1473,
+          "share": 0.399729
+        },
+        "street": {
+          "count": 806,
+          "share": 0.218725
+        },
+        "parking": {
+          "count": 806,
+          "share": 0.218725
+        },
+        "other": {
+          "count": 300,
+          "share": 0.081411
+        },
+        "commercial": {
+          "count": 226,
+          "share": 0.06133
+        },
+        "school": {
+          "count": 58,
+          "share": 0.015739
+        },
+        "transit": {
+          "count": 16,
+          "share": 0.004342
+        }
+      }
+    },
+    "arrest_rate_by_type": {
+      "Homicide": 0.367477,
+      "Criminal Sexual Assault": 0.091157,
+      "Robbery": 0.077824,
+      "Aggravated Assault": 0.204179,
+      "Aggravated Battery": 0.16717,
+      "Burglary": 0.051482,
+      "Theft": 0.08757,
+      "Motor Vehicle Theft": 0.058984,
+      "Arson": 0.094708
+    },
+    "domestic_rate_by_type": {
+      "Homicide": 0.063925,
+      "Criminal Sexual Assault": 0.234658,
+      "Robbery": 0.019469,
+      "Aggravated Assault": 0.282158,
+      "Aggravated Battery": 0.306279,
+      "Burglary": 0.018573,
+      "Theft": 0.042063,
+      "Motor Vehicle Theft": 0.014268,
+      "Arson": 0.062144
+    }
+  },
+  "space": {
+    "n_unique_coords": 275478,
+    "unique_coord_ratio": 0.333479,
+    "avg_records_per_coord": 3.0,
+    "coord_bounds": {
+      "lon_min": -87.939732936,
+      "lon_max": -87.524529465,
+      "lat_min": 41.644589713,
+      "lat_max": 42.022671246
+    }
+  },
+  "time": {
+    "year_distribution": {
+      "2015": 103229,
+      "2016": 115268,
+      "2017": 116198,
+      "2018": 111751,
+      "2019": 104617,
+      "2020": 83930,
+      "2021": 82701,
+      "2022": 108379
+    },
+    "period_granularity": "quarter",
+    "n_periods": 32
+  }
+}

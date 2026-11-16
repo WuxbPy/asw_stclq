@@ -1,0 +1,61 @@
+{
+  "source_file": "chicago-crime-data/Crimes_-_2001_to_2023.csv",
+  "generated_at": "2026-09-24T07:23:45.400578",
+  "n_records_raw": 7842937,
+  "n_points": 826073,
+  "filter_drop": {
+    "missing_coord": 88022,
+    "type_filtered": 1131156,
+    "year_filtered": 5797568,
+    "out_of_range": 118
+  },
+  "n_types": 9,
+  "type_names": {
+    "1": "Homicide",
+    "2": "Criminal Sexual Assault",
+    "3": "Robbery",
+    "4": "Aggravated Assault",
+    "5": "Aggravated Battery",
+    "6": "Burglary",
+    "7": "Theft",
+    "8": "Motor Vehicle Theft",
+    "9": "Arson"
+  },
+  "n_attributes": 4,
+  "attribute_names": [
+    "hour",
+    "location_type",
+    "arrest",
+    "domestic"
+  ],
+  "attribute_types": [
+    "continuous",
+    "categorical",
+    "binary",
+    "binary"
+  ],
+  "location_classes": {
+    "0": "residence",
+    "1": "street",
+    "2": "parking",
+    "3": "school",
+    "4": "commercial",
+    "5": "transit",
+    "6": "other"
+  },
+  "period_granularity": "quarter",
+  "n_periods": 32,
+  "year_range": [
+    2015,
+    2022
+  ],
+  "coord_bounds": {
+    "lon_min": -87.939732936,
+    "lon_max": -87.524529465,
+    "lat_min": 41.644589713,
+    "lat_max": 42.022671246
+  },
+  "n_unique_coords": 275478,
+  "unique_coord_ratio": 0.333479,
+  "note_hour": "hour 为真实案发小时(0-23)，-1 表示解析失败；注意芝加哥数据中大量记录的 00:00 表示时间未知，解读 hour 属性时须谨慎。"
+}

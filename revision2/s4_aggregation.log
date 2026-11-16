@@ -1,0 +1,12 @@
+[Parallel(n_jobs=20)]: Using backend LokyBackend with 20 concurrent workers.
+[Parallel(n_jobs=20)]: Done  32 tasks      | elapsed:   16.9s
+[Parallel(n_jobs=20)]: Done 122 tasks      | elapsed:   18.4s
+[Parallel(n_jobs=20)]: Done 248 tasks      | elapsed:   20.6s
+[Parallel(n_jobs=20)]: Done 410 tasks      | elapsed:   23.5s
+[Parallel(n_jobs=20)]: Done 608 tasks      | elapsed:   26.4s
+[Parallel(n_jobs=20)]: Done 800 out of 800 | elapsed:   29.3s finished
+   scenario  theta  rej_mean_all  rej_geo_all  rej_min_all  rej_mean_reduced  rej_geo_reduced  rej_min_reduced  gclq_mean_all  gclq_geo_all  gclq_min_all  gclq_mean_reduced  gclq_geo_reduced  gclq_min_reduced
+conjunctive    1.0         0.290        0.415        0.490             0.395            0.820            0.865          1.024         1.147         1.231              1.038             1.186             1.227
+conjunctive    2.0         0.420        0.660        0.745             0.675            0.975            0.985          1.030         1.209         1.319              1.053             1.266             1.320
+     single    1.0         0.435        0.720        0.765             0.970            0.970            0.970          1.034         1.226         1.335              1.178             1.178             1.178
+     single    2.0         0.735        0.925        0.945             0.995            0.995            0.995          1.043         1.262         1.386              1.218             1.218             1.218

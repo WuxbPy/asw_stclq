@@ -1,0 +1,82 @@
+﻿source,target,MC_CLQ
+Homicide,Homicide,1.7947
+Homicide,Criminal Sexual Assault,0.9705
+Homicide,Robbery,1.4537
+Homicide,Aggravated Assault,1.2133
+Homicide,Aggravated Battery,1.4555
+Homicide,Burglary,0.9657
+Homicide,Theft,0.7739
+Homicide,Motor Vehicle Theft,1.2593
+Homicide,Arson,1.2801
+Criminal Sexual Assault,Homicide,0.7709
+Criminal Sexual Assault,Criminal Sexual Assault,1.1754
+Criminal Sexual Assault,Robbery,0.9417
+Criminal Sexual Assault,Aggravated Assault,0.8094
+Criminal Sexual Assault,Aggravated Battery,0.9021
+Criminal Sexual Assault,Burglary,0.9295
+Criminal Sexual Assault,Theft,1.0952
+Criminal Sexual Assault,Motor Vehicle Theft,0.822
+Criminal Sexual Assault,Arson,0.846
+Robbery,Homicide,1.0555
+Robbery,Criminal Sexual Assault,0.8607
+Robbery,Robbery,1.2173
+Robbery,Aggravated Assault,0.8581
+Robbery,Aggravated Battery,0.9836
+Robbery,Burglary,0.7895
+Robbery,Theft,1.0156
+Robbery,Motor Vehicle Theft,1.046
+Robbery,Arson,0.8798
+Aggravated Assault,Homicide,1.2095
+Aggravated Assault,Criminal Sexual Assault,1.0157
+Aggravated Assault,Robbery,1.1782
+Aggravated Assault,Aggravated Assault,1.1067
+Aggravated Assault,Aggravated Battery,1.2352
+Aggravated Assault,Burglary,0.9887
+Aggravated Assault,Theft,0.9109
+Aggravated Assault,Motor Vehicle Theft,1.0546
+Aggravated Assault,Arson,1.0885
+Aggravated Battery,Homicide,1.3491
+Aggravated Battery,Criminal Sexual Assault,1.0525
+Aggravated Battery,Robbery,1.2556
+Aggravated Battery,Aggravated Assault,1.1484
+Aggravated Battery,Aggravated Battery,1.3636
+Aggravated Battery,Burglary,0.9764
+Aggravated Battery,Theft,0.8688
+Aggravated Battery,Motor Vehicle Theft,1.0784
+Aggravated Battery,Arson,1.1367
+Burglary,Homicide,0.8716
+Burglary,Criminal Sexual Assault,1.056
+Burglary,Robbery,0.9814
+Burglary,Aggravated Assault,0.8951
+Burglary,Aggravated Battery,0.9508
+Burglary,Burglary,1.2626
+Burglary,Theft,0.9926
+Burglary,Motor Vehicle Theft,0.8988
+Burglary,Arson,1.0118
+Theft,Homicide,0.4342
+Theft,Criminal Sexual Assault,0.7735
+Theft,Robbery,0.7848
+Theft,Aggravated Assault,0.5126
+Theft,Aggravated Battery,0.5259
+Theft,Burglary,0.617
+Theft,Theft,1.3207
+Theft,Motor Vehicle Theft,0.6645
+Theft,Arson,0.5047
+Motor Vehicle Theft,Homicide,1.0501
+Motor Vehicle Theft,Criminal Sexual Assault,0.8629
+Motor Vehicle Theft,Robbery,1.2013
+Motor Vehicle Theft,Aggravated Assault,0.8821
+Motor Vehicle Theft,Aggravated Battery,0.9703
+Motor Vehicle Theft,Burglary,0.8305
+Motor Vehicle Theft,Theft,0.9877
+Motor Vehicle Theft,Motor Vehicle Theft,1.1492
+Motor Vehicle Theft,Arson,0.9033
+Arson,Homicide,1.2614
+Arson,Criminal Sexual Assault,1.0494
+Arson,Robbery,1.194
+Arson,Aggravated Assault,1.076
+Arson,Aggravated Battery,1.2085
+Arson,Burglary,1.1047
+Arson,Theft,0.8864
+Arson,Motor Vehicle Theft,1.0674
+Arson,Arson,1.3633

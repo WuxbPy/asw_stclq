@@ -1,0 +1,3 @@
+n=50000  pairs=52,313,278  setup=12.5s
+validation: max|diff| = 1.332e-15
+== (1) Table 13 recomputed with the corrected null ==

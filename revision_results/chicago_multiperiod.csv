@@ -1,0 +1,6 @@
+﻿config,tau,theft_to_burglary,hom_self,matrix_std,matrix_mean
+single_period(ignoring time),,0.6234,1.6661,0.2075,1.0388
+inverse_dt,,0.6094,1.7852,0.2287,1.0419
+exponential,1.0,0.5934,1.8838,0.2477,1.0475
+exponential,4.0,0.6079,1.8154,0.2338,1.0425
+exponential,16.0,0.6185,1.723,0.2179,1.0384

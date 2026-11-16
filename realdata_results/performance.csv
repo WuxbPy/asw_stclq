@@ -1,0 +1,6 @@
+﻿model,region,n_points,seconds,throughput_pts_per_s
+"ASW-STCLQ (global, JIT+parallel)",City_of_London_Police,7902,0.177,44691.4
+"ASW-STCLQ (local, JIT+parallel)",City_of_London_Police,7902,0.227,34754.2
+"ASW-STCLQ (global, JIT+parallel)",Avon_and_Somerset_Constabulary,139001,4.894,28404.6
+"ASW-STCLQ (local, JIT+parallel)",Avon_and_Somerset_Constabulary,139001,5.043,27562.2
+GTWCLQ (MATLAB port),City_of_London_Police,7902,21.647,365.0

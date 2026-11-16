@@ -1,0 +1,38 @@
+{
+  "n_full": 826073,
+  "n_case": 100000,
+  "type_counts": {
+    "Homicide": 645,
+    "Criminal Sexual Assault": 1583,
+    "Robbery": 9232,
+    "Aggravated Assault": 5877,
+    "Aggravated Battery": 7446,
+    "Burglary": 10296,
+    "Theft": 53083,
+    "Motor Vehicle Theft": 11374,
+    "Arson": 464
+  },
+  "type_pct": {
+    "Homicide": 0.645,
+    "Criminal Sexual Assault": 1.583,
+    "Robbery": 9.232,
+    "Aggravated Assault": 5.877,
+    "Aggravated Battery": 7.446,
+    "Burglary": 10.296,
+    "Theft": 53.083,
+    "Motor Vehicle Theft": 11.374,
+    "Arson": 0.464
+  },
+  "location_type_pct": {
+    "residence": 27.79,
+    "street": 37.39,
+    "parking": 6.78,
+    "school": 0.94,
+    "commercial": 17.98,
+    "transit": 2.16,
+    "other": 6.95
+  },
+  "arrest_pct": 9.5,
+  "domestic_pct": 7.11,
+  "hour_mean": 13.014
+}

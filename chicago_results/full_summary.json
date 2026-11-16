@@ -1,0 +1,51 @@
+{
+  "n_points": 826073,
+  "bandwidth": 500.0,
+  "full_matrix_diag_noattr": {
+    "Homicide": 1.6552,
+    "Sex. Assault": 1.0793,
+    "Robbery": 1.083,
+    "Agg. Assault": 1.1824,
+    "Agg. Battery": 1.405,
+    "Burglary": 1.0281,
+    "Theft": 1.2898,
+    "MV Theft": 0.9742,
+    "Arson": 1.2811
+  },
+  "full_matrix_diag_attr": {
+    "Homicide": 1.7947,
+    "Sex. Assault": 1.1754,
+    "Robbery": 1.2173,
+    "Agg. Assault": 1.1067,
+    "Agg. Battery": 1.3636,
+    "Burglary": 1.2626,
+    "Theft": 1.3207,
+    "MV Theft": 1.1492,
+    "Arson": 1.3633
+  },
+  "full_homicide_row_noattr": [
+    1.6552,
+    1.1196,
+    1.2782,
+    1.344,
+    1.549,
+    1.0174,
+    0.799,
+    1.0917,
+    1.3212
+  ],
+  "full_theft_row_noattr": [
+    0.5257,
+    0.838,
+    0.8031,
+    0.603,
+    0.62,
+    0.6138,
+    1.2898,
+    0.6724,
+    0.5435
+  ],
+  "full_burglary_self_noattr": 1.0281,
+  "full_burglary_self_attr": 1.2626,
+  "elapsed_sec": 531.8
+}

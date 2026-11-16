@@ -1,0 +1,7 @@
+﻿hour attribute bandwidth b_hour,Theft → Burglary (global),Homicide self-attraction,Burglary self-attraction,Motor Veh. Theft self-attraction,Matrix SD,Mean off-diagonal,Residential − non-residential local share (Δ),p (attribute-conditional permutation)
+0.1,0.6271,1.8308,1.2489,1.1508,0.2313,0.979,0.5862,0.01
+0.391,0.6269,1.8305,1.2486,1.1506,0.2313,0.979,0.5857,0.01
+1.0,0.6221,1.8256,1.2439,1.1461,0.2315,0.9791,0.5779,0.01
+2.0,0.6158,1.8191,1.2363,1.1384,0.2311,0.9786,0.5656,0.01
+4.0,0.6108,1.804,1.2236,1.1246,0.2285,0.9774,0.5445,0.01
+8.0,0.615,1.7806,1.2046,1.1079,0.2229,0.9781,0.5147,0.01

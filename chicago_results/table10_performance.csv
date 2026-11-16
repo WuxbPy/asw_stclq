@@ -1,0 +1,6 @@
+﻿model,n_points,seconds,throughput
+ASW-STCLQ global (JIT+parallel),826073,214.87,3844.5
+ASW-STCLQ local (JIT+parallel),826073,234.61,3521.0
+ASW-STCLQ global (JIT+parallel),100000,1.75,57002.7
+ASW-STCLQ global (JIT+parallel),300000,25.79,11634.4
+ASW-STCLQ global (JIT+parallel),600000,115.49,5195.3

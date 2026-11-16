@@ -1,0 +1,33 @@
+﻿variant,source,target,MC_CLQ,p_attract,p_attract_fdr,p_attract_bonferroni,sig_raw,sig_fdr
+attr,Burglary,Burglary,1.0934980438399402,0.001,0.004,0.016,True,True
+attr,Burglary,Robbery,0.8293870919872061,1.0,1.0,1.0,False,False
+attr,Burglary,Theft,1.0037489549053202,0.005,0.016,0.08,True,True
+attr,Burglary,Vehicle Crime,0.9443103378243828,1.0,1.0,1.0,False,False
+attr,Robbery,Burglary,0.9729493441600725,0.974,1.0,1.0,False,False
+attr,Robbery,Robbery,1.2347091989990262,0.001,0.004,0.016,True,True
+attr,Robbery,Theft,0.9960002532578909,0.99,1.0,1.0,False,False
+attr,Robbery,Vehicle Crime,0.9703665855428788,0.987,1.0,1.0,False,False
+attr,Theft,Burglary,0.9289687377496789,1.0,1.0,1.0,False,False
+attr,Theft,Robbery,0.7857827382797884,1.0,1.0,1.0,False,False
+attr,Theft,Theft,1.0227368506401924,0.001,0.004,0.016,True,True
+attr,Theft,Vehicle Crime,0.8776024628108038,1.0,1.0,1.0,False,False
+attr,Vehicle Crime,Burglary,1.0009141269638946,0.479,1.0,1.0,False,False
+attr,Vehicle Crime,Robbery,0.8767685243286546,1.0,1.0,1.0,False,False
+attr,Vehicle Crime,Theft,1.0050876002882765,0.001,0.004,0.016,True,True
+attr,Vehicle Crime,Vehicle Crime,0.9906326869924511,0.679,1.0,1.0,False,False
+noattr,Burglary,Burglary,0.9801475214234608,0.936,1.0,1.0,False,False
+noattr,Burglary,Robbery,0.9546781509023936,0.996,1.0,1.0,False,False
+noattr,Burglary,Theft,1.008382797392662,0.001,0.004,0.016,True,True
+noattr,Burglary,Vehicle Crime,0.9342849954234906,1.0,1.0,1.0,False,False
+noattr,Robbery,Burglary,0.9777152833059948,0.967,1.0,1.0,False,False
+noattr,Robbery,Robbery,0.9528396306239717,0.997,1.0,1.0,False,False
+noattr,Robbery,Theft,1.0095541047808985,0.001,0.004,0.016,True,True
+noattr,Robbery,Vehicle Crime,0.9228100854760893,1.0,1.0,1.0,False,False
+noattr,Theft,Burglary,0.9517817418622743,1.0,1.0,1.0,False,False
+noattr,Theft,Robbery,0.9304351728201808,1.0,1.0,1.0,False,False
+noattr,Theft,Theft,1.012834055989773,0.001,0.004,0.016,True,True
+noattr,Theft,Vehicle Crime,0.9155998838225299,1.0,1.0,1.0,False,False
+noattr,Vehicle Crime,Burglary,0.9709256673692092,0.998,1.0,1.0,False,False
+noattr,Vehicle Crime,Robbery,0.9364045595263066,1.0,1.0,1.0,False,False
+noattr,Vehicle Crime,Theft,1.008092527956113,0.001,0.004,0.016,True,True
+noattr,Vehicle Crime,Vehicle Crime,0.9542861720041484,1.0,1.0,1.0,False,False

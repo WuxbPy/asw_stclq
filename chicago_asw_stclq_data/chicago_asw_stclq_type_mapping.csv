@@ -1,0 +1,10 @@
+type_id,type_name,count,share
+1,Homicide,5350,0.6476
+2,Criminal Sexual Assault,12857,1.5564
+3,Robbery,75812,9.1774
+4,Aggravated Assault,48526,5.8743
+5,Aggravated Battery,62577,7.5752
+6,Burglary,84476,10.2262
+7,Theft,439646,53.2212
+8,Motor Vehicle Theft,93144,11.2755
+9,Arson,3685,0.4461

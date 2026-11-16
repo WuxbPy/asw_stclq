@@ -1,0 +1,5 @@
+attenuation,rho_first_exceeding,bandwidth_first_exceeding_m
+0.01,0.01061864,1000.0
+0.05,0.01439774,1200.0
+0.1,0.02080782,1500.0
+slope_of_sd_vs_rho,-2.5592687501793954,0.24576306692895075

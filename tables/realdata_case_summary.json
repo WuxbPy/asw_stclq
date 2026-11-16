@@ -1,0 +1,95 @@
+{
+  "descriptive": {
+    "region": "City of London Police",
+    "n_periods_used": 6,
+    "n_points": 7902,
+    "lon_range": [
+      -0.125347,
+      0.011596
+    ],
+    "lat_range": [
+      51.503303,
+      51.58423
+    ],
+    "type_counts": {
+      "Burglary": 486,
+      "Robbery": 237,
+      "Theft": 6642,
+      "Vehicle Crime": 537
+    },
+    "type_pct": {
+      "Burglary": 6.15,
+      "Robbery": 3.0,
+      "Theft": 84.05,
+      "Vehicle Crime": 6.8
+    },
+    "attribute_desc": {
+      "severity": {
+        "mean": 5.780197863739703,
+        "std": 1.2051200125492492,
+        "min": 1.8728130968433274,
+        "max": 10.0
+      },
+      "time_of_day": {
+        "pct_night": 40.43
+      },
+      "area_type": {
+        "ring_0": 34.5,
+        "ring_1": 32.4,
+        "ring_2": 33.11
+      }
+    }
+  },
+  "severity_bandwidth_silverman": 0.16922651362665567,
+  "mc_runtime_s": {
+    "attr": 190.77,
+    "noattr": 56.36
+  },
+  "consistency_asw_stclq_noattr_vs_gtwclq": {
+    "asw_stclq_mean": 0.9942487238925043,
+    "gtwclq_mean": 0.99461492107621,
+    "max_abs_diff": 0.003984254647992236,
+    "mean_abs_diff": 0.000588007516446408,
+    "correlation": 0.9868082099488485,
+    "configuration": "single-period all-pairs + standard Gaussian",
+    "bandwidth_m": 3000.0
+  },
+  "performance": [
+    {
+      "model": "ASW-STCLQ (global, JIT+parallel)",
+      "region": "City_of_London_Police",
+      "n_points": 7902,
+      "seconds": 0.177,
+      "throughput_pts_per_s": 44691.4
+    },
+    {
+      "model": "ASW-STCLQ (local, JIT+parallel)",
+      "region": "City_of_London_Police",
+      "n_points": 7902,
+      "seconds": 0.227,
+      "throughput_pts_per_s": 34754.2
+    },
+    {
+      "model": "ASW-STCLQ (global, JIT+parallel)",
+      "region": "Avon_and_Somerset_Constabulary",
+      "n_points": 139001,
+      "seconds": 4.894,
+      "throughput_pts_per_s": 28404.6
+    },
+    {
+      "model": "ASW-STCLQ (local, JIT+parallel)",
+      "region": "Avon_and_Somerset_Constabulary",
+      "n_points": 139001,
+      "seconds": 5.043,
+      "throughput_pts_per_s": 27562.2
+    },
+    {
+      "model": "GTWCLQ (MATLAB port)",
+      "region": "City_of_London_Police",
+      "n_points": 7902,
+      "seconds": 21.647,
+      "throughput_pts_per_s": 365.0
+    }
+  ],
+  "elapsed_sec": 645.8
+}

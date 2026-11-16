@@ -1,0 +1,407 @@
+{
+  "n_periods": 32,
+  "per_period": [
+    {
+      "period": 1,
+      "year": 2015,
+      "quarter": 1,
+      "n": 2585,
+      "theft_to_burglary": 0.6323,
+      "theft_self": 1.286,
+      "burglary_self": 1.1944,
+      "matrix_std": 0.343
+    },
+    {
+      "period": 2,
+      "year": 2015,
+      "quarter": 2,
+      "n": 3210,
+      "theft_to_burglary": 0.6911,
+      "theft_self": 1.2214,
+      "burglary_self": 1.0891,
+      "matrix_std": 0.2948
+    },
+    {
+      "period": 3,
+      "year": 2015,
+      "quarter": 3,
+      "n": 3558,
+      "theft_to_burglary": 0.5846,
+      "theft_self": 1.2991,
+      "burglary_self": 1.1658,
+      "matrix_std": 0.344
+    },
+    {
+      "period": 4,
+      "year": 2015,
+      "quarter": 4,
+      "n": 3258,
+      "theft_to_burglary": 0.5954,
+      "theft_self": 1.3552,
+      "burglary_self": 1.1684,
+      "matrix_std": 0.4037
+    },
+    {
+      "period": 5,
+      "year": 2016,
+      "quarter": 1,
+      "n": 2907,
+      "theft_to_burglary": 0.5853,
+      "theft_self": 1.3408,
+      "burglary_self": 1.0968,
+      "matrix_std": 0.4197
+    },
+    {
+      "period": 6,
+      "year": 2016,
+      "quarter": 2,
+      "n": 3408,
+      "theft_to_burglary": 0.5332,
+      "theft_self": 1.3697,
+      "burglary_self": 1.124,
+      "matrix_std": 0.383
+    },
+    {
+      "period": 7,
+      "year": 2016,
+      "quarter": 3,
+      "n": 3859,
+      "theft_to_burglary": 0.6922,
+      "theft_self": 1.2648,
+      "burglary_self": 1.1173,
+      "matrix_std": 0.293
+    },
+    {
+      "period": 8,
+      "year": 2016,
+      "quarter": 4,
+      "n": 3713,
+      "theft_to_burglary": 0.5553,
+      "theft_self": 1.3404,
+      "burglary_self": 1.1431,
+      "matrix_std": 0.5183
+    },
+    {
+      "period": 9,
+      "year": 2017,
+      "quarter": 1,
+      "n": 3109,
+      "theft_to_burglary": 0.5269,
+      "theft_self": 1.339,
+      "burglary_self": 1.1792,
+      "matrix_std": 0.477
+    },
+    {
+      "period": 10,
+      "year": 2017,
+      "quarter": 2,
+      "n": 3581,
+      "theft_to_burglary": 0.5195,
+      "theft_self": 1.3453,
+      "burglary_self": 1.0658,
+      "matrix_std": 0.3125
+    },
+    {
+      "period": 11,
+      "year": 2017,
+      "quarter": 3,
+      "n": 3882,
+      "theft_to_burglary": 0.4474,
+      "theft_self": 1.3651,
+      "burglary_self": 1.0597,
+      "matrix_std": 0.3205
+    },
+    {
+      "period": 12,
+      "year": 2017,
+      "quarter": 4,
+      "n": 3521,
+      "theft_to_burglary": 0.4728,
+      "theft_self": 1.3413,
+      "burglary_self": 1.0728,
+      "matrix_std": 0.7792
+    },
+    {
+      "period": 13,
+      "year": 2018,
+      "quarter": 1,
+      "n": 2833,
+      "theft_to_burglary": 0.5473,
+      "theft_self": 1.3213,
+      "burglary_self": 1.08,
+      "matrix_std": 0.6272
+    },
+    {
+      "period": 14,
+      "year": 2018,
+      "quarter": 2,
+      "n": 3460,
+      "theft_to_burglary": 0.5613,
+      "theft_self": 1.2791,
+      "burglary_self": 1.1091,
+      "matrix_std": 0.3856
+    },
+    {
+      "period": 15,
+      "year": 2018,
+      "quarter": 3,
+      "n": 3821,
+      "theft_to_burglary": 0.5152,
+      "theft_self": 1.2862,
+      "burglary_self": 0.962,
+      "matrix_std": 0.3903
+    },
+    {
+      "period": 16,
+      "year": 2018,
+      "quarter": 4,
+      "n": 3399,
+      "theft_to_burglary": 0.4604,
+      "theft_self": 1.3347,
+      "burglary_self": 1.0459,
+      "matrix_std": 0.3652
+    },
+    {
+      "period": 17,
+      "year": 2019,
+      "quarter": 1,
+      "n": 2644,
+      "theft_to_burglary": 0.4086,
+      "theft_self": 1.3787,
+      "burglary_self": 0.9532,
+      "matrix_std": 0.2992
+    },
+    {
+      "period": 18,
+      "year": 2019,
+      "quarter": 2,
+      "n": 3201,
+      "theft_to_burglary": 0.5382,
+      "theft_self": 1.2884,
+      "burglary_self": 1.0711,
+      "matrix_std": 0.3698
+    },
+    {
+      "period": 19,
+      "year": 2019,
+      "quarter": 3,
+      "n": 3554,
+      "theft_to_burglary": 0.595,
+      "theft_self": 1.2304,
+      "burglary_self": 1.0571,
+      "matrix_std": 0.4631
+    },
+    {
+      "period": 20,
+      "year": 2019,
+      "quarter": 4,
+      "n": 3181,
+      "theft_to_burglary": 0.589,
+      "theft_self": 1.2709,
+      "burglary_self": 1.1151,
+      "matrix_std": 0.8997
+    },
+    {
+      "period": 21,
+      "year": 2020,
+      "quarter": 1,
+      "n": 2628,
+      "theft_to_burglary": 0.577,
+      "theft_self": 1.2537,
+      "burglary_self": 1.0764,
+      "matrix_std": 0.347
+    },
+    {
+      "period": 22,
+      "year": 2020,
+      "quarter": 2,
+      "n": 2348,
+      "theft_to_burglary": 1.0977,
+      "theft_self": 1.0219,
+      "burglary_self": 1.199,
+      "matrix_std": 0.2469
+    },
+    {
+      "period": 23,
+      "year": 2020,
+      "quarter": 3,
+      "n": 2861,
+      "theft_to_burglary": 1.1397,
+      "theft_self": 1.1212,
+      "burglary_self": 1.2194,
+      "matrix_std": 0.1775
+    },
+    {
+      "period": 24,
+      "year": 2020,
+      "quarter": 4,
+      "n": 2422,
+      "theft_to_burglary": 0.845,
+      "theft_self": 1.1322,
+      "burglary_self": 1.0941,
+      "matrix_std": 0.2894
+    },
+    {
+      "period": 25,
+      "year": 2021,
+      "quarter": 1,
+      "n": 1954,
+      "theft_to_burglary": 0.8876,
+      "theft_self": 1.1585,
+      "burglary_self": 1.1264,
+      "matrix_std": 0.2918
+    },
+    {
+      "period": 26,
+      "year": 2021,
+      "quarter": 2,
+      "n": 2353,
+      "theft_to_burglary": 0.7785,
+      "theft_self": 1.1279,
+      "burglary_self": 1.1753,
+      "matrix_std": 0.3046
+    },
+    {
+      "period": 27,
+      "year": 2021,
+      "quarter": 3,
+      "n": 2849,
+      "theft_to_burglary": 0.5814,
+      "theft_self": 1.2864,
+      "burglary_self": 1.0914,
+      "matrix_std": 0.327
+    },
+    {
+      "period": 28,
+      "year": 2021,
+      "quarter": 4,
+      "n": 2817,
+      "theft_to_burglary": 0.6935,
+      "theft_self": 1.2033,
+      "burglary_self": 1.1191,
+      "matrix_std": 0.2253
+    },
+    {
+      "period": 29,
+      "year": 2022,
+      "quarter": 1,
+      "n": 2470,
+      "theft_to_burglary": 0.7333,
+      "theft_self": 1.2025,
+      "burglary_self": 0.9938,
+      "matrix_std": 0.3032
+    },
+    {
+      "period": 30,
+      "year": 2022,
+      "quarter": 2,
+      "n": 2997,
+      "theft_to_burglary": 0.7269,
+      "theft_self": 1.1361,
+      "burglary_self": 0.8828,
+      "matrix_std": 0.2829
+    },
+    {
+      "period": 31,
+      "year": 2022,
+      "quarter": 3,
+      "n": 3773,
+      "theft_to_burglary": 0.565,
+      "theft_self": 1.2895,
+      "burglary_self": 1.1744,
+      "matrix_std": 0.319
+    },
+    {
+      "period": 32,
+      "year": 2022,
+      "quarter": 4,
+      "n": 3844,
+      "theft_to_burglary": 0.6611,
+      "theft_self": 1.3956,
+      "burglary_self": 1.0195,
+      "matrix_std": 0.2936
+    }
+  ],
+  "multi_period": [
+    {
+      "config": "single_period(ignoring time)",
+      "tau": NaN,
+      "theft_to_burglary": 0.6234,
+      "hom_self": 1.6661,
+      "matrix_std": 0.2075,
+      "matrix_mean": 1.0388
+    },
+    {
+      "config": "inverse_dt",
+      "tau": NaN,
+      "theft_to_burglary": 0.6094,
+      "hom_self": 1.7852,
+      "matrix_std": 0.2287,
+      "matrix_mean": 1.0419
+    },
+    {
+      "config": "exponential",
+      "tau": 1.0,
+      "theft_to_burglary": 0.5934,
+      "hom_self": 1.8838,
+      "matrix_std": 0.2477,
+      "matrix_mean": 1.0475
+    },
+    {
+      "config": "exponential",
+      "tau": 4.0,
+      "theft_to_burglary": 0.6079,
+      "hom_self": 1.8154,
+      "matrix_std": 0.2338,
+      "matrix_mean": 1.0425
+    },
+    {
+      "config": "exponential",
+      "tau": 16.0,
+      "theft_to_burglary": 0.6185,
+      "hom_self": 1.723,
+      "matrix_std": 0.2179,
+      "matrix_mean": 1.0384
+    }
+  ],
+  "mean_adjacent_corr": 0.4147,
+  "adjacent_corr": [
+    0.3818,
+    0.5344,
+    0.5727,
+    0.2893,
+    0.4002,
+    0.5731,
+    0.7228,
+    0.37,
+    0.4494,
+    0.615,
+    0.515,
+    0.8475,
+    0.0621,
+    0.6679,
+    0.7323,
+    0.1763,
+    0.3928,
+    0.6873,
+    0.1177,
+    0.6891,
+    0.0709,
+    0.0018,
+    0.234,
+    0.2745,
+    0.2941,
+    0.4696,
+    0.4473,
+    0.4588,
+    0.1703,
+    0.2663,
+    0.3709
+  ],
+  "covid_contrast": {
+    "pre_2020Q2_mean": 0.5526,
+    "post_2020Q2_mean": 0.7739,
+    "pre_sd": 0.0735,
+    "post_sd": 0.1905
+  }
+}
