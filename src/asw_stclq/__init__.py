@@ -1,4 +1,5 @@
 """
+
 asw_stclq — Attribute-Similarity-Weighted Spatiotemporal Co-location Quotient toolkit
 =====================================================================================
 
@@ -9,20 +10,22 @@ domain-independent.
 
 Quick start
 -----------
-    from asw_stclq import ASW_STCLQ, AttributeSpec, AttributeType
 
+    from asw_stclq import ASW_STCLQ, AttributeSpec, AttributeType
+    
     specs = [
         AttributeSpec('severity',    AttributeType.CONTINUOUS, bandwidth=0.17),
         AttributeSpec('time_of_day', AttributeType.CATEGORICAL),
         AttributeSpec('area_type',   AttributeType.CATEGORICAL),
     ]
     model = ASW_STCLQ(attribute_specs=specs, spatial_cutoff_factor=3.0, n_jobs=-1)
-
+    
     res = model.single_period_global_asw_stclq(coords, types, attributes, bandwidth=500.0)
     print(model.summary_report(res, 'global'))
 
 Modules
 -------
+
 core        estimators, the four attribute kernels, the four analysis modes, bandwidth selection, multiple-testing correction
 fast        acceleration backend with a sparse neighbourhood cache + Numba fused kernel (30–40× for permutation tests)
 conditional the calibrated **attribute-conditional permutation** test (traditional group-label permutation fails under attribute weighting)
@@ -35,18 +38,20 @@ __main__    the ``asw-stclq`` command line entry point (``--selftest``, ``doctor
 
 Command line
 ------------
+
     python -m asw_stclq --selftest     # check the installation and the accelerated backend
     python -m asw_stclq doctor FILE    # is this dataset usable, and at which bandwidth?
 
 Scope and limitations
 ---------------------
+
 * This package is a **pure CPU implementation** and does not provide a GPU backend.
 * "Conditionality" is realised through attribute-similarity weighting and is **not** a
   conditional distribution in the statistical sense.
 * When reporting results, the neighbourhood fraction ρ = k̄(b)/N must be given alongside them;
   when ρ is non-negligible, the co-location quotient is mechanically compressed towards 1
   (see Sections 2.4.1 and 4.5 of the methodology paper).
-"""
+  """
 
 from .core import (
     ASW_STCLQ,
@@ -105,7 +110,7 @@ from .io import (
 from .fast import FastCLQv2
 from .gtwclq import GTWCLQMatlabPort
 
-__version__ = "0.1.1"
+__version__ = "1.0.0"
 
 __all__ = [
     "ASW_STCLQ",
