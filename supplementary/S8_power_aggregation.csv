@@ -1,0 +1,5 @@
+Condition,theta,Power: arithmetic mean (all attributes),Power: geometric mean (all attributes),Power: minimum (all attributes),Power: arithmetic mean (reduced attribute set),Power: geometric mean (reduced attribute set),Power: minimum (reduced attribute set),Mean GCLQ: arithmetic mean (all),Mean GCLQ: geometric mean (all),Mean GCLQ: minimum (all),Mean GCLQ: arithmetic mean (reduced),Mean GCLQ: geometric mean (reduced),Mean GCLQ: minimum (reduced)
+conjunctive,1.0,0.29,0.415,0.49,0.395,0.82,0.865,1.024,1.1466,1.2305,1.0383,1.186,1.2268
+conjunctive,2.0,0.42,0.66,0.745,0.675,0.975,0.985,1.0298,1.2086,1.3195,1.0532,1.2664,1.3202
+single,1.0,0.435,0.72,0.765,0.97,0.97,0.97,1.0337,1.2259,1.335,1.178,1.178,1.178
+single,2.0,0.735,0.925,0.945,0.995,0.995,0.995,1.043,1.2621,1.3862,1.2184,1.2184,1.2184
