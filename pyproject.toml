@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "asw_stclq"
-version = "0.1.1"
+version = "1.0.0"
 description = "asw_stclq: an open-source toolkit for the co-location quotient family with calibrated inference and scalable computation"
 readme = "README.md"
 requires-python = ">=3.9"
@@ -41,6 +41,7 @@ classifiers = [
 ]
 
 # Hard dependencies: the core estimators and statistical inference need only these three
+
 dependencies = [
     "numpy>=1.23",
     "pandas>=1.5",
@@ -48,42 +49,58 @@ dependencies = [
 ]
 
 [project.optional-dependencies]
+
 # Accelerated backend (JIT compilation of the sparse permutation engine) - strongly recommended
+
 fast = [
     "numba>=0.57",
     "joblib>=1.2",
 ]
+
 # Plotting and network visualisation
+
 plot = [
     "matplotlib>=3.6",
     "networkx>=2.8",
 ]
+
 # scikit-learn interface (fit/transform/predict)
+
 sklearn = [
     "scikit-learn>=1.1",
 ]
+
 # Geographic data I/O
+
 geo = [
     "geopandas>=0.12",
 ]
+
 # Extra table formats. Parquet needs an engine; CSV/TSV/GeoJSON/NPZ need nothing.
+
 io = [
     "pyarrow>=10",
 ]
+
 # Interactive GUI (Streamlit) — see app/
+
 gui = [
     "streamlit>=1.31",
     "numba>=0.57",
     "joblib>=1.2",
     "matplotlib>=3.6",
 ]
+
 # Development and testing
+
 dev = [
     "pytest>=7.0",
     "pytest-cov>=4.0",
     "matplotlib>=3.6",
 ]
+
 # Install the commonly used combination in one go
+
 all = [
     "asw_stclq[fast,plot,sklearn,io]",
 ]
