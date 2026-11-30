@@ -11,6 +11,44 @@ the code; `CITATION.cff` records the preferred citation.
 
 ---
 
+## [1.0.0] — 2026-11-30
+
+Release of record for the journal article:
+
+> Wu, X.; Wang, X.; Wu, J.; Wang, C.; Liu, X.; Guo, Y.; Yao, T.; Gong, J.; Shen, C.; Yan, M.;
+> Zou, X.; Wang, Y. Attribute-Similarity-Weighted Spatiotemporal Co-Location Quotient (ASW-STCLQ):
+> Measurement, Test Calibration, and Delineating the Incremental Value of Attribute Similarity
+> Weighting. *ISPRS Int. J. Geo-Inf.* **2026**, in press.
+
+The tag exists so that the version named in the paper's Data Availability Statement resolves to a
+fixed snapshot. It is the first release that contains the whole tree:
+
+### Added
+
+- **Toolkit package** `src/asw_stclq/`, with the pure-Python, Numba and sparse backends, the
+  calibrated attribute-conditional permutation test, and the GLQ family including the fuzzy
+  (FGWCLQ) variant; `TOOLKIT.md`, `docs/`, `examples/`, `tests/` and the Streamlit app under `app/`.
+- **Replication package** for the paper: `revision2/` (14 scripts plus their run logs),
+  `revision2_results/`, `tables/`, `figures/`, `chicago_results/`, `chicago_asw_stclq_data/`.
+- **`supplementary/`**: Supplementary Tables S1–S8 as CSV plus the workbook
+  `Supplementary_Tables_S1-S8.xlsx`.
+- **`requirements.txt`**: the pinned environment named in the paper (Python 3.10.21, numpy 2.2.6,
+  scipy 1.15.3, pandas 2.3.3, numba 0.67.0, joblib 1.6.0, matplotlib 3.10.9, scikit-learn 1.7.2).
+
+### Fixed
+
+- **Supplementary Table S8 was missing** from the earlier package. It is now in `supplementary/`
+  (`S8_power_aggregation.csv` and the `S8` sheet of the workbook). Note that the `S8_*` files in
+  `revision2_results/` are the revision-round internal numbering (regression and confounder
+  checks) and have nothing to do with Table S8.
+
+### Notes
+
+- `CITATION.cff` now carries the article as `preferred-citation`; the DOI is added when the article
+  is published.
+- Commits after this tag touch documentation only, or belong to later development; `main` may run
+  ahead of the paper.
+
 ## [0.1.1] — 2026-10-13
 
 Consolidation release: the accelerated backend becomes the default path of the public
@@ -136,5 +174,6 @@ Initial release.
 - Five runnable examples with a fixed seed and no external data; two bundled UK Police
   open datasets.
 
+[1.0.0]: https://github.com/WuxbPy/asw_stclq/releases/tag/v1.0.0
 [0.1.1]: https://github.com/WuxbPy/asw_stclq/compare/v0.1.0...v0.1.1
 [0.1.0]: https://github.com/WuxbPy/asw_stclq/releases/tag/v0.1.0
