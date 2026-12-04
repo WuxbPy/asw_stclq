@@ -18,8 +18,9 @@ cutoff can never be exact; the script reports that case separately rather than
 claiming the Gaussian conclusion generalises.
 
 Usage:
-    python scripts/cutoff_sensitivity.py --quick
-    python scripts/cutoff_sensitivity.py --input data/avon.csv --bandwidth 100
+    python scripts/cutoff_sensitivity.py                    # synthetic 1,200-point demo,
+                                                            # writes docs/cutoff_results.{md,json}
+    python scripts/cutoff_sensitivity.py --input data/avon.csv --bandwidth 100 --output /tmp/ct
 """
 from __future__ import annotations
 
@@ -160,6 +161,8 @@ if __name__ == '__main__':
     ap.add_argument('--attr-bw', type=float, default=1.0)
     ap.add_argument('--cutoffs', type=float, nargs='+', default=[1.5, 2, 3, 4, 6, 10])
     ap.add_argument('--seed', type=int, default=7)
-    ap.add_argument('--output', default='docs/cutoff_sensitivity')
+    ap.add_argument('--output', default='docs',
+                    help='directory that receives cutoff_results.{json,md} '
+                         '(default: docs, i.e. docs/cutoff_results.md as cited in the paper)')
     a = ap.parse_args()
     run(a)
