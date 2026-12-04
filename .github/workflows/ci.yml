@@ -1,0 +1,105 @@
+name: CI
+
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  test:
+    name: pytest (Python ${{ matrix.python-version }})
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.9", "3.10", "3.11", "3.12", "3.13"]
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+          cache: pip
+
+      - name: Install (accelerated backend + development extras)
+        run: |
+          python -m pip install --upgrade pip
+          pip install -e ".[fast,dev]"
+
+      - name: Full test suite
+        run: pytest -q
+
+      # This is the claim Fig. 1 of the paper rests on: the accelerated backend and the
+      # reference implementation must produce identical matrices at atol = 1e-10.
+      - name: Accelerated backend vs reference implementation (atol = 1e-10)
+        run: pytest tests/test_fast_consistency.py -q
+
+      - name: Permutation-level parallelism is bit-identical to the serial loop
+        run: pytest tests/test_parallel_consistency.py -q
+
+      - name: Command line entry point
+        run: python -m asw_stclq --version
+
+      - name: Environment self-test
+        run: python -m asw_stclq --selftest
+
+  minimal:
+    name: Minimal dependencies (no Numba / joblib / matplotlib)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+
+      - name: Install the three hard dependencies only
+        run: |
+          python -m pip install --upgrade pip
+          pip install "numpy>=1.23" "pandas>=1.5" "scipy>=1.9" "pytest>=7.0"
+
+      - name: Pure-NumPy fallbacks and the rest of the suite
+        env:
+          PYTHONPATH: src
+        run: pytest -q
+
+  windows:
+    name: Windows (no fork -> serial fallback)
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Install
+        run: |
+          python -m pip install --upgrade pip
+          pip install -e ".[fast,dev]"
+
+      - name: Backend, parallelism fallback and self-test
+        run: |
+          pytest tests/test_fast_consistency.py tests/test_parallel_consistency.py -q
+          python -m asw_stclq --selftest
+
+  lint:
+    name: Import sanity
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Compile every module
+        run: |
+          python -m pip install --upgrade pip
+          python -m compileall -q src/asw_stclq
+          python - <<'PY'
+          import ast, pathlib
+          for p in pathlib.Path("src").rglob("*.py"):
+              ast.parse(p.read_text(encoding="utf-8"))
+          print("all modules parse")
+          PY
