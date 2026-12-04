@@ -9,31 +9,31 @@ Both datasets are derived from **UK Police open data** (<https://data.police.uk/
 published under the Open Government Licence v3.0. They are redistributed here in a
 processed form purely to make the examples and figures reproducible.
 
-| Region | Records (all periods) | Periods | Points used in the paper |
-|---|---|---|---|
-| City of London Police | 15,776 | 12 | 7,902 (first six periods merged) |
-| Avon and Somerset Constabulary | 139,001 | 12 | 139,001 |
+| Region                         | Records (all periods) | Periods | Points used in the paper         |
+| ------------------------------ | --------------------- | ------- | -------------------------------- |
+| City of London Police          | 15,776                | 12      | 7,902 (first six periods merged) |
+| Avon and Somerset Constabulary | 139,001               | 12      | 139,001                          |
 
 The `type_id` field is the crime category. Four categories are used:
 
-| `type_id` | Category |
-|---|---|
-| 1 | Burglary |
-| 2 | Robbery |
-| 3 | Theft |
-| 4 | Vehicle Crime |
+| `type_id` | Category      |
+| --------- | ------------- |
+| 1         | Burglary      |
+| 2         | Robbery       |
+| 3         | Theft         |
+| 4         | Vehicle Crime |
 
 ## Files
 
 For each region `<region>` in
 `{City_of_London_Police, Avon_and_Somerset_Constabulary}`:
 
-| File | Contents |
-|---|---|
+| File                          | Contents                                                     |
+| ----------------------------- | ------------------------------------------------------------ |
 | `<region>_asw_stclq_data.csv` | Processed point records: `longitude`, `latitude`, `type_id`, `severity`, `time_of_day`, `area_type`, `period_id` |
-| `<region>_asw_stclq_data.npz` | The same arrays in NumPy `.npz` form, for fast loading |
-| `<region>_type_mapping.csv` | `type_id` -> category name and count |
-| `<region>_metadata.json` | Provenance, bounding box, period/type/attribute counts |
+| `<region>_asw_stclq_data.npz` | The same arrays in NumPy `.npz` form, for fast loading       |
+| `<region>_type_mapping.csv`   | `type_id` -> category name and count                         |
+| `<region>_metadata.json`      | Provenance, bounding box, period/type/attribute counts       |
 
 ## Important caveat on the attribute variables
 
@@ -57,7 +57,7 @@ python scripts/make_fig3_performance.py      # Figure 3
 python scripts/make_figures.py               # Figure 4 (Chicago), plus a redrawn Figure 1
 ```
 
-`make_figures.py` draws Figure 4 from the local-contrast numbers reported by
+`scripts/make_figures.py` draws Figure 4 from the local-contrast numbers reported by
 `examples/06_real_attributes_chicago.py` (20,000-record subset, b = 500 m, 49
 permutations, seed 2026); re-run that example first if you change the subset or
 the seed, and update the two constants in `fig4()` accordingly.
