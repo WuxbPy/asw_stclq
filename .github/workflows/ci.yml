@@ -9,7 +9,11 @@ on:
 jobs:
   test:
     name: pytest (Python ${{ matrix.python-version }})
-    runs-on: ubuntu-latest
+    # Pinned, not ubuntu-latest: ubuntu-latest moved to Ubuntu 26.04 in November 2026
+    # and actions/setup-python has no Python 3.9 build for it (3.9 is end-of-life).
+    # ubuntu-24.04 still ships 3.9.25 together with 3.10-3.13, so the whole matrix
+    # runs on one image and the declared floor (requires-python >= 3.9) stays tested.
+    runs-on: ubuntu-24.04
     strategy:
       fail-fast: false
       matrix:
