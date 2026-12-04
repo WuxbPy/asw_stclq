@@ -25,6 +25,7 @@ Run
     python scripts/verify_parallelism.py                 # the bundled Avon case
     python scripts/verify_parallelism.py --synthetic     # no data files needed
     python scripts/verify_parallelism.py --bandwidth 150 --permutations 30 --quick
+    python scripts/verify_parallelism.py --repeats 5 --json-out docs/parallelism_repeats.json
 
 Output is a Markdown table on stdout (and, with ``--out``, a file).
 
@@ -35,6 +36,8 @@ Date: 2026-10
 from __future__ import annotations
 
 import argparse
+import json
+import os
 import sys
 import time
 from pathlib import Path
@@ -83,8 +86,20 @@ def load_case(synthetic: bool, n: int, bandwidth: float, seed: int = 4):
             f"Avon and Somerset (N = {z['coords'].shape[0]:,})")
 
 
-def measure(engine, types, path, configs, n_perm, threads_default):
-    """Run one permutation path under every configuration; return a list of result rows."""
+def summarize(samples):
+    """Median/min/max/sample-SD of repeated per-permutation timings (ms)."""
+    a = np.asarray(samples, dtype=float)
+    return {'ms': float(np.median(a)), 'min': float(a.min()),
+            'max': float(a.max()),
+            'sd': float(a.std(ddof=1)) if len(a) > 1 else 0.0}
+
+
+def measure(engine, types, path, configs, n_perm, threads_default, repeats=1):
+    """Run one permutation path under every configuration, ``repeats`` times each.
+
+    The permutation seed is fixed across repeats, so dispersion reflects timing
+    noise only; bit-identity is checked against the first configuration's matrix.
+    """
     rows = []
     reference = None
     for name, n_jobs, threads in configs:
@@ -92,12 +107,17 @@ def measure(engine, types, path, configs, n_perm, threads_default):
             set_num_threads(threads)
         fn = (engine.test_label_permutation if path == 'label'
               else engine.test_attribute_permutation_fused)
-        res = fn(types, n_perm, seed=1988, n_jobs=n_jobs)
-        if reference is None:
-            reference = res['permutations']
+        samples = []
+        for _ in range(repeats):
+            res = fn(types, n_perm, seed=1988, n_jobs=n_jobs)
+            samples.append(res['per_perm'] * 1e3)
+            if reference is None:
+                reference = res['permutations']
         identical = bool(np.array_equal(reference, res['permutations']))
-        rows.append({'config': name, 'ms': res['per_perm'] * 1e3,
-                     'identical': identical, 'threads': threads, 'n_jobs': n_jobs})
+        row = {'config': name, 'identical': identical,
+               'threads': threads, 'n_jobs': n_jobs}
+        row.update(summarize(samples))
+        rows.append(row)
     if HAVE_NUMBA:
         set_num_threads(threads_default)
     return rows
@@ -117,8 +137,15 @@ def main() -> int:
                     help='worker counts to test (default 4 8 16)')
     ap.add_argument('--quick', action='store_true',
                     help='fewer permutations, fewer configurations')
+    ap.add_argument('--repeats', type=int, default=1,
+                    help='independent timing repeats per configuration; '
+                         'report median/min/max/SD (default 1)')
     ap.add_argument('--out', type=str, default=None, help='also write the report here')
+    ap.add_argument('--json-out', type=str, default=None,
+                    help='write machine-readable timing statistics here')
     args = ap.parse_args()
+    if args.repeats < 1:
+        ap.error('--repeats must be >= 1')
 
     if args.quick:
         args.permutations = min(args.permutations, 20)
@@ -133,8 +160,10 @@ def main() -> int:
     lines.append(f'Dataset        : {label}')
     lines.append(f'Bandwidth      : {bandwidth:g} m')
     lines.append(f'Permutations   : {args.permutations} per measurement')
+    lines.append(f'Repeats        : {args.repeats} (fixed seed; dispersion = timing noise)')
     lines.append(f'CPU count      : {_resolve_n_jobs(-1)}')
     lines.append(f'Numba threads  : {get_num_threads() if HAVE_NUMBA else "n/a"}')
+    lines.append(f'OMP_NUM_THREADS: {os.environ.get("OMP_NUM_THREADS", "(unset)")}')
     lines.append(f'fork available : {_FORK_AVAILABLE}')
     lines.append('')
 
@@ -159,20 +188,25 @@ def main() -> int:
                + [('single-threaded baseline', 1, 1)]
                + [(f'{w} worker processes', w, 1) for w in args.workers])
 
+    all_rows = {}
     for path in ('label', 'attribute'):
         t0 = time.perf_counter()
-        rows = measure(engine, types, path, configs, args.permutations, default_threads)
+        rows = measure(engine, types, path, configs, args.permutations,
+                       default_threads, args.repeats)
+        all_rows[path] = rows
         lines.append(f'## {"Group-label" if path == "label" else "Attribute-conditional"} '
                      f'permutation  ({time.perf_counter() - t0:.1f} s to measure)')
         lines.append('')
-        lines.append('| configuration | ms / permutation | vs. single-threaded | vs. shipped default | bit-identical |')
-        lines.append('|---|---:|---:|---:|:--:|')
+        lines.append('| configuration | median ms / permutation | min–max | SD | '
+                     'vs. single-threaded | vs. shipped default | bit-identical |')
+        lines.append('|---|---:|---:|---:|---:|---:|:--:|')
         baseline = rows[1]['ms']
         shipped = rows[0]['ms']
         for r in rows:
             lines.append(
                 f'| {r["config"]} (numba threads={r["threads"]}, n_jobs={r["n_jobs"]}) '
-                f'| {r["ms"]:.2f} | {baseline / r["ms"]:.2f}x | {shipped / r["ms"]:.2f}x '
+                f'| {r["ms"]:.2f} | {r["min"]:.2f}–{r["max"]:.2f} | {r["sd"]:.2f} '
+                f'| {baseline / r["ms"]:.2f}x | {shipped / r["ms"]:.2f}x '
                 f'| {"yes" if r["identical"] else "NO"} |')
         lines.append('')
 
@@ -184,13 +218,34 @@ def main() -> int:
                  'that default already saturates the memory bandwidth available to one process. '
                  'The gain over a single-threaded run is large, and is what a machine with a '
                  'restricted thread layer actually experiences.')
-    lines.append('- Timings are single-sample; treat differences below ~15% as noise.')
+    if args.repeats == 1:
+        lines.append('- Timings are single-sample; treat differences below ~15% as noise.')
+    else:
+        lines.append(f'- Timings are medians over {args.repeats} repeats with a fixed '
+                     'permutation seed; min–max and sample SD describe run-to-run noise '
+                     'only, not cross-host variation.')
+        if os.environ.get('OMP_NUM_THREADS') == '1':
+            lines.append('- `OMP_NUM_THREADS=1` is set to avoid the fork/OpenMP deadlock on '
+                         'this host; the row-parallel Numba kernel still uses the thread '
+                         'count shown above. These are measurements from this host, not '
+                         'the submitted-host Table 3 figures, and must not replace them.')
 
     report = '\n'.join(lines)
     print(report)
     if args.out:
         Path(args.out).write_text(report + '\n', encoding='utf-8')
         print(f'\nwritten to {args.out}', file=sys.stderr)
+    if args.json_out:
+        payload = {'dataset': label, 'bandwidth_m': bandwidth,
+                   'permutations_per_measurement': args.permutations,
+                   'repeats': args.repeats,
+                   'numba_threads_at_start': default_threads,
+                   'OMP_NUM_THREADS': os.environ.get('OMP_NUM_THREADS'),
+                   'python': sys.version.split()[0],
+                   'cache_bytes': mem, 'results': all_rows}
+        Path(args.json_out).write_text(json.dumps(payload, indent=2) + '\n',
+                                       encoding='utf-8')
+        print(f'written to {args.json_out}', file=sys.stderr)
     return 0
 
 

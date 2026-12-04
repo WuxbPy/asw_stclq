@@ -1,0 +1,135 @@
+{
+  "settings": {
+    "script": "scripts/cutoff_sensitivity.py",
+    "generated": "2026-12-02T13:17:04",
+    "python": "3.14.9",
+    "platform": "Linux-6.18.56-amd64-desktop-rolling-x86_64-with-glibc2.38",
+    "numpy": "2.4.6",
+    "n": 600,
+    "bandwidth": 300.0,
+    "cutoffs": [
+      1.5,
+      2,
+      3,
+      4,
+      6,
+      10
+    ],
+    "attr_bw": 1.0,
+    "note": "untruncated = all-pairs with no cutoff; flips counted against CLQ>1, not p-values"
+  },
+  "results": [
+    {
+      "kernel": "gaussian",
+      "cutoff": 0,
+      "nnz": 359400,
+      "mean_abs_dev": 0.0,
+      "max_abs_dev": 0.0,
+      "flipped_cells": 0
+    },
+    {
+      "kernel": "gaussian",
+      "cutoff": 1.5,
+      "nnz": 30472,
+      "mean_abs_dev": 0.004452026470799502,
+      "max_abs_dev": 0.0073902640988375845,
+      "flipped_cells": 0
+    },
+    {
+      "kernel": "gaussian",
+      "cutoff": 2,
+      "nnz": 52442,
+      "mean_abs_dev": 0.0017256495979741412,
+      "max_abs_dev": 0.003090368234237917,
+      "flipped_cells": 0
+    },
+    {
+      "kernel": "gaussian",
+      "cutoff": 3,
+      "nnz": 107064,
+      "mean_abs_dev": 0.00020235693936680269,
+      "max_abs_dev": 0.0005864962401114227,
+      "flipped_cells": 0
+    },
+    {
+      "kernel": "gaussian",
+      "cutoff": 4,
+      "nnz": 167418,
+      "mean_abs_dev": 4.676605402092409e-06,
+      "max_abs_dev": 1.1097221320421902e-05,
+      "flipped_cells": 0
+    },
+    {
+      "kernel": "gaussian",
+      "cutoff": 6,
+      "nnz": 270464,
+      "mean_abs_dev": 2.2549792897150509e-10,
+      "max_abs_dev": 4.69506655775831e-10,
+      "flipped_cells": 0
+    },
+    {
+      "kernel": "gaussian",
+      "cutoff": 10,
+      "nnz": 352002,
+      "mean_abs_dev": 0.0,
+      "max_abs_dev": 0.0,
+      "flipped_cells": 0
+    },
+    {
+      "kernel": "inverse_distance",
+      "cutoff": 0,
+      "nnz": 359400,
+      "mean_abs_dev": 0.0,
+      "max_abs_dev": 0.0,
+      "flipped_cells": 0
+    },
+    {
+      "kernel": "inverse_distance",
+      "cutoff": 1.5,
+      "nnz": 30472,
+      "mean_abs_dev": 0.0237637189638165,
+      "max_abs_dev": 0.03835666844543362,
+      "flipped_cells": 1
+    },
+    {
+      "kernel": "inverse_distance",
+      "cutoff": 2,
+      "nnz": 52442,
+      "mean_abs_dev": 0.01993338493456482,
+      "max_abs_dev": 0.03080183518651114,
+      "flipped_cells": 0
+    },
+    {
+      "kernel": "inverse_distance",
+      "cutoff": 3,
+      "nnz": 107064,
+      "mean_abs_dev": 0.015748527330162704,
+      "max_abs_dev": 0.028333272788119368,
+      "flipped_cells": 0
+    },
+    {
+      "kernel": "inverse_distance",
+      "cutoff": 4,
+      "nnz": 167418,
+      "mean_abs_dev": 0.012620057976466974,
+      "max_abs_dev": 0.02016908631980563,
+      "flipped_cells": 0
+    },
+    {
+      "kernel": "inverse_distance",
+      "cutoff": 6,
+      "nnz": 270464,
+      "mean_abs_dev": 0.006399673640145869,
+      "max_abs_dev": 0.010556674695661017,
+      "flipped_cells": 0
+    },
+    {
+      "kernel": "inverse_distance",
+      "cutoff": 10,
+      "nnz": 352002,
+      "mean_abs_dev": 0.0005589769448296725,
+      "max_abs_dev": 0.0010879499201152942,
+      "flipped_cells": 0
+    }
+  ]
+}

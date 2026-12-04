@@ -54,7 +54,13 @@ python scripts/make_fig1_architecture.py     # Figure 1
 python scripts/make_fig2_example.py          # Figure 2 + figures/fig2_example_data.csv
 python scripts/benchmark_scaling.py          # figures/fig3_scaling_data.csv (slow)
 python scripts/make_fig3_performance.py      # Figure 3
+python scripts/make_figures.py               # Figure 4 (Chicago), plus a redrawn Figure 1
 ```
+
+`make_figures.py` draws Figure 4 from the local-contrast numbers reported by
+`examples/06_real_attributes_chicago.py` (20,000-record subset, b = 500 m, 49
+permutations, seed 2026); re-run that example first if you change the subset or
+the seed, and update the two constants in `fig4()` accordingly.
 
 All figures are written to `figures/`. `make_fig3_performance.py` reads only the saved
 `figures/fig3_scaling_data.csv`, so the figure can be restyled without re-running the

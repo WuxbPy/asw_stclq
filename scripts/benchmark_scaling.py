@@ -25,13 +25,17 @@ Output
 
 Run
 ---
-    python benchmark_scaling.py            # all
-    python benchmark_scaling.py quick      # small scale only (for self-check)
+    python benchmark_scaling.py                       # all
+    python benchmark_scaling.py quick                 # small scale only (self-check)
+    python benchmark_scaling.py --points 139001 --repeats 5 --json-out repeat.json
 
 Author: ASW-STCLQ SoftwareX project
 Date: 2026-09
 """
 
+import argparse
+import json
+import os
 import resource
 import sys
 import time
@@ -107,14 +111,28 @@ def specs():
             AttributeSpec('area_type', AttributeType.CATEGORICAL)]
 
 
-def main(quick=False):
+def summarize(samples):
+    """Median/min/max/sample-SD from repeated timings (milliseconds)."""
+    a = np.asarray(samples, dtype=float)
+    return {'median': float(np.median(a)), 'min': float(a.min()),
+            'max': float(a.max()),
+            'sd': float(a.std(ddof=1)) if len(a) > 1 else 0.0}
+
+
+def main(quick=False, repeats=1, points=None, json_out=None):
     d = np.load(DATA / 'Avon_and_Somerset_Constabulary_asw_stclq_data.npz')
     coords_all = d['coords']
     types_all = d['types'].astype(np.int64)
     attrs_all = d['attributes'].astype(np.float64)
 
     grid = N_GRID[:2] if quick else N_GRID
+    if points:
+        unknown = sorted(set(points) - set(N_GRID))
+        if unknown:
+            raise SystemExit(f'--points must be a subset of {N_GRID}; got {unknown}')
+        grid = points
     rng = np.random.default_rng(20260923)
+    print(f'repeats={repeats}  OMP_NUM_THREADS={os.environ.get("OMP_NUM_THREADS", "(unset)")}')
 
     ref = ASW_STCLQ(attribute_specs=specs(), use_attribute_weights=True,
                 diagnostics=False, verbose=False)
@@ -160,10 +178,6 @@ def main(quick=False):
         # The blocking and memory layout at this N may trigger a new specialised
         # compilation; discard one run first
         ref.single_period_global_asw_stclq(coords, perm_types[0], attrs, b)
-        t0 = time.perf_counter()
-        for tp in perm_types:
-            ref.single_period_global_asw_stclq(coords, tp, attrs, b)
-        t_base = (time.perf_counter() - t0) / N_BASE
 
         obs_ref = ref.single_period_global_asw_stclq(
             coords, types, attrs, b)['mc_gclq']
@@ -174,45 +188,88 @@ def main(quick=False):
                        [1.0, 1.0, 1.0], b, cutoff_factor=CUTOFF)
         t_build = time.perf_counter() - t0
 
-        r_lab = v2.test_label_permutation(types, N_FAST, seed=1)
-        r_att = v2.test_attribute_permutation_fused(types, N_FAST, seed=2)
+        # Seeds stay fixed across repeats: dispersion measures timing noise,
+        # not a change of workload. Cache construction is one-off, outside the loop.
+        base_s, lab_s, att_s = [], [], []
+        for _ in range(repeats):
+            t0 = time.perf_counter()
+            for tp in perm_types:
+                ref.single_period_global_asw_stclq(coords, tp, attrs, b)
+            base_s.append((time.perf_counter() - t0) / N_BASE * 1e3)
+            lab_s.append(v2.test_label_permutation(
+                types, N_FAST, seed=1)['per_perm'] * 1e3)
+            att_s.append(v2.test_attribute_permutation_fused(
+                types, N_FAST, seed=2)['per_perm'] * 1e3)
+
+        st_base, st_lab, st_att = (summarize(x) for x in (base_s, lab_s, att_s))
+        t_base = st_base['median'] / 1e3
+        lab_ms, att_ms = st_lab['median'], st_att['median']
 
         # Numerical agreement
         diff = float(np.max(np.abs(obs_ref - FastCLQv2.gclq(v2._W, types,
                                                             int(types.max())))))
 
-        c = FastCLQv2.gclq(v2._W, types, int(types.max()))
-        spd_lab = t_base / r_lab['per_perm']
-        spd_att = t_base / r_att['per_perm']
+        spd_lab = t_base / (lab_ms / 1e3)
+        spd_att = t_base / (att_ms / 1e3)
 
-        print(f'          baseline={t_base * 1e3:9.1f} ms | '
-              f'label={r_lab["per_perm"] * 1e3:7.2f} ms ({spd_lab:5.1f}x) | '
-              f'attr={r_att["per_perm"] * 1e3:7.2f} ms ({spd_att:5.1f}x)')
+        print(f'          baseline={st_base["median"]:9.1f} ms | '
+              f'label={lab_ms:7.2f} ms ({spd_lab:5.1f}x) | '
+              f'attr={att_ms:7.2f} ms ({spd_att:5.1f}x)')
+        if repeats > 1:
+            print(f'          SD (ms)  baseline={st_base["sd"]:7.2f}  '
+                  f'label={st_lab["sd"]:6.2f}  attr={st_att["sd"]:6.2f}  '
+                  f'[min–max label {st_lab["min"]:.2f}–{st_lab["max"]:.2f}]')
         print(f'          build={t_build:5.2f} s  nnz={v2.nnz:,}  rss={rss_gb():.1f} GB  '
               f'|ref-fast|={diff:.1e}')
 
-        records.append(dict(
+        row = dict(
             n_points=int(n), bandwidth_m=float(b), kbar=float(kbar), rho=float(rho),
             nnz=int(v2.nnz),
             baseline_per_perm_s=float(t_base),
-            label_per_perm_s=float(r_lab['per_perm']),
-            attr_per_perm_s=float(r_att['per_perm']),
+            label_per_perm_s=float(lab_ms / 1e3),
+            attr_per_perm_s=float(att_ms / 1e3),
             build_s=float(t_build),
             speedup_label=float(spd_lab), speedup_attr=float(spd_att),
             max_abs_diff_vs_reference=diff,
             rss_gb=float(rss_gb()),
-            n_perm_baseline=N_BASE, n_perm_fast=N_FAST,
-        ))
+            n_perm_baseline=N_BASE, n_perm_fast=N_FAST, repeats=repeats,
+        )
+        for tag, st in (('baseline', st_base), ('label', st_lab), ('attr', st_att)):
+            for k in ('min', 'max', 'sd'):
+                row[f'{tag}_{k}_ms'] = st[k]
+        records.append(row)
     print('=' * 78)
 
     df = pd.DataFrame(records)
-    p = OUT / 'fig3_scaling_data.csv'
+    # Never overwrite the figure's source data with repeated-measurement runs.
+    p = OUT / ('fig3_scaling_repeats.csv' if repeats > 1 else 'fig3_scaling_data.csv')
     df.to_csv(p, index=False, encoding='utf-8-sig')
     print('saved', p)
     print(df[['n_points', 'bandwidth_m', 'kbar', 'baseline_per_perm_s',
               'label_per_perm_s', 'attr_per_perm_s', 'build_s',
               'speedup_label', 'speedup_attr']].to_string(index=False))
+    if json_out:
+        meta = {'python': sys.version.split()[0],
+                'OMP_NUM_THREADS': os.environ.get('OMP_NUM_THREADS'),
+                'repeats': repeats, 'n_perm_baseline': N_BASE,
+                'n_perm_fast': N_FAST, 'records': records}
+        Path(json_out).write_text(json.dumps(meta, indent=2) + '\n',
+                                  encoding='utf-8')
+        print('saved', json_out)
 
 
 if __name__ == '__main__':
-    main(quick=(len(sys.argv) > 1 and sys.argv[1] == 'quick'))
+    ap = argparse.ArgumentParser(description='Scaling benchmark (Fig. 3 data)')
+    ap.add_argument('mode', nargs='?', default='full', choices=('quick', 'full'),
+                    help='quick = first two N values (legacy positional form)')
+    ap.add_argument('--repeats', type=int, default=1,
+                    help='independent timing repeats per design point (default 1)')
+    ap.add_argument('--points', type=int, nargs='*', default=None,
+                    help='subset of N values from %s' % (N_GRID,))
+    ap.add_argument('--json-out', type=str, default=None,
+                    help='write machine-readable repeat statistics here')
+    args = ap.parse_args()
+    if args.repeats < 1:
+        ap.error('--repeats must be >= 1')
+    main(quick=(args.mode == 'quick'), repeats=args.repeats,
+         points=args.points, json_out=args.json_out)

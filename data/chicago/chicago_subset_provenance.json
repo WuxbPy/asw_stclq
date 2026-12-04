@@ -1,0 +1,14 @@
+{
+  "source": "/media/wuxb/WuXB/\u7a7a\u95f4\u7edf\u8ba1\u4e0e\u8ba1\u91cf\u65b9\u6cd5/Co Location Quotient/2026/\u65f6\u7a7a\u534f\u540c\u533a\u4f4d\u71b5/chicago-crime-data/Crimes_-_2001_to_2023.csv",
+  "source_bytes": 1851817099,
+  "source_mtime": "2025-12-16",
+  "script": "scripts/make_chicago_subset.py",
+  "generated": "2026-12-02T13:35:31",
+  "filter": "years 2015-2022; nine FBI codes; non-null coordinates and location description",
+  "attribute_coding": "location_type: 7 merged classes; hour: 0-23; arrest/domestic: binary",
+  "rows_scanned": 7842937,
+  "rows_after_filter": 1350475,
+  "rows_exported": 100000,
+  "subsample_seed": 2026,
+  "elapsed_sec": 30.2
+}

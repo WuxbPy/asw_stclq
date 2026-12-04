@@ -1,0 +1,36 @@
+{
+  "python": "3.14.9",
+  "OMP_NUM_THREADS": "1",
+  "repeats": 5,
+  "n_perm_baseline": 3,
+  "n_perm_fast": 50,
+  "records": [
+    {
+      "n_points": 139001,
+      "bandwidth_m": 100.0,
+      "kbar": 145.67408333333333,
+      "rho": 0.0010480074483876615,
+      "nnz": 71244986,
+      "baseline_per_perm_s": 1.2068604863331227,
+      "label_per_perm_s": 0.054780650079992485,
+      "attr_per_perm_s": 0.056510295679981934,
+      "build_s": 7.290572116002295,
+      "speedup_label": 22.030780660156932,
+      "speedup_attr": 21.35647091934502,
+      "max_abs_diff_vs_reference": 6.350475700855895e-14,
+      "rss_gb": 3.073576,
+      "n_perm_baseline": 3,
+      "n_perm_fast": 50,
+      "repeats": 5,
+      "baseline_min_ms": 1165.5265236659034,
+      "baseline_max_ms": 1241.9278893333587,
+      "baseline_sd_ms": 29.14170232241511,
+      "label_min_ms": 54.25472946000809,
+      "label_max_ms": 56.57698597999115,
+      "label_sd_ms": 0.8932924448915908,
+      "attr_min_ms": 55.44700404003379,
+      "attr_max_ms": 57.60121955994691,
+      "attr_sd_ms": 0.8866403234788581
+    }
+  ]
+}

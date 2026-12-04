@@ -11,43 +11,70 @@ the code; `CITATION.cff` records the preferred citation.
 
 ---
 
-## [1.0.0] — 2026-11-30
+## [1.0.1] — 2026-12-04
 
-Release of record for the journal article:
+Revision release accompanying the revised manuscript (SOFTX-D-26-01444, revision R1). No
+estimator changes: every number reported in the paper is produced by the same kernels as the
+previous release. What is new is the **evidence** behind the numbers — calibration, kernel
+truncation, repeated measurement and an example on genuinely observed attributes — plus
+corrections to two claims in the documentation that the review showed to be wrong.
 
-> Wu, X.; Wang, X.; Wu, J.; Wang, C.; Liu, X.; Guo, Y.; Yao, T.; Gong, J.; Shen, C.; Yan, M.;
-> Zou, X.; Wang, Y. Attribute-Similarity-Weighted Spatiotemporal Co-Location Quotient (ASW-STCLQ):
-> Measurement, Test Calibration, and Delineating the Incremental Value of Attribute Similarity
-> Weighting. *ISPRS Int. J. Geo-Inf.* **2026**, in press.
-
-The tag exists so that the version named in the paper's Data Availability Statement resolves to a
-fixed snapshot. It is the first release that contains the whole tree:
+> **Version numbering.** The repository already carries a `v1.0.0` tag (2026-11-30), the
+> release of record for the IJGI paper, whose reproduction material lived on `main` before
+> this revision. This release continues that tag lineage as `v1.0.1` rather than opening a
+> `0.1.x` tag that would sort *below* `v1.0.0` on the releases page. The package metadata
+> (`pyproject.toml`, `CITATION.cff`, `__version__`), the manuscript metadata table and the
+> research-data statement all read `1.0.1`, so the tag, the installed version and the paper
+> agree.
 
 ### Added
 
-- **Toolkit package** `src/asw_stclq/`, with the pure-Python, Numba and sparse backends, the
-  calibrated attribute-conditional permutation test, and the GLQ family including the fuzzy
-  (FGWCLQ) variant; `TOOLKIT.md`, `docs/`, `examples/`, `tests/` and the Streamlit app under `app/`.
-- **Replication package** for the paper: `revision2/` (14 scripts plus their run logs),
-  `revision2_results/`, `tables/`, `figures/`, `chicago_results/`, `chicago_asw_stclq_data/`.
-- **`supplementary/`**: Supplementary Tables S1–S8 as CSV plus the workbook
-  `Supplementary_Tables_S1-S8.xlsx`.
-- **`requirements.txt`**: the pinned environment named in the paper (Python 3.10.21, numpy 2.2.6,
-  scipy 1.15.3, pandas 2.3.3, numba 0.67.0, joblib 1.6.0, matplotlib 3.10.9, scikit-learn 1.7.2).
+- **`docs/calibration.md`** and **`docs/calibration/calibration_results.{md,json}`** — the
+  Type I / power study behind the calibration claim: 200 replications × 499 permutations
+  with Wilson intervals, comparing group-label permutation against attribute-conditional
+  permutation under attribute weighting.
+- **`docs/cutoff_results.{md,json}`** — kernel-truncation sensitivity: how far the
+  neighbourhood can be cut before kappa-bar and the CLQ estimates stop being stable.
+- **`docs/worked_example.md`** — one CLQ followed through the arithmetic by hand, so a
+  reader can check a single value without running the code.
+- **`docs/parallelism_repeats.{md,json}`** and **`docs/scaling_repeats.json`** — repeated
+  timings, so the speed-up figures carry a dispersion rather than a single run.
+- **`examples/06_real_attributes_chicago.py`** — the toolkit on observed attributes
+  (Chicago crime, 20,000-record subset) rather than synthetic ones.
+- **`data/chicago/`** — the fixed-seed 100,000-record subset, its provenance record and
+  `scripts/make_chicago_subset.py` (public-domain source, no redistribution restriction).
+- **`figures/fig4_chicago.{png,pdf}`** — the figure for the observed-attribute example,
+  and `scripts/make_figures.py` to redraw it.
+- **`scripts/calibration_validation.py`**, **`scripts/cutoff_sensitivity.py`** — the
+  scripts that regenerate the calibration and truncation reports.
+- **`tests/test_reference_definitions.py`**, **`tests/test_gtwclq_against_published.py`** —
+  reference values checked against the definitions and against the published GTWCLQ
+  worked example.
+
+### Changed
+
+- **Type I error figures corrected.** The README claimed the conventional test reaches
+  0.30 and calibration restores it to 0.02. The published study [1] reports **0.145–0.175 →
+  0.015–0.050** (200 replications, 499 permutations, nominal 0.05); the self-test in this
+  repository measures 0.225/0.215 → 0.060/0.055 on its smaller design, consistent with [1]
+  within Monte Carlo uncertainty. The 0.30/0.02 pair is withdrawn.
+- **`sfdep` capability description corrected.** 0.2.5 already provides
+  `global_colocation()`, `pairwise_colocation()` and `local_colocation()` with simulated
+  p-values; what it does not provide is temporal, fuzzy or attribute-similarity weights,
+  directional tails, or correction across the K² cells of a pairwise matrix. Earlier
+  text saying it offered "only the classical global CLQ" was wrong.
+- **Timing claims restated on two axes.** 18.8× is the single-run wall-clock ratio; 38.0×
+  is the ratio against a single-threaded inner loop. The previously quoted 29.6× is
+  withdrawn. `docs/performance.md` §6, `docs/parallelism_repeats.md` and Table 4 of the
+  paper now report both axes, and cells with no measurement say "not measured".
+- **Documentation map** now points at the calibration, truncation, worked-example and
+  repeated-timing documents, and at `examples/06`.
 
 ### Fixed
 
-- **Supplementary Table S8 was missing** from the earlier package. It is now in `supplementary/`
-  (`S8_power_aggregation.csv` and the `S8` sheet of the workbook). Note that the `S8_*` files in
-  `revision2_results/` are the revision-round internal numbering (regression and confounder
-  checks) and have nothing to do with Table S8.
+- `conditional_localization_test` is exported from the public API (`asw_stclq.__all__`).
 
-### Notes
-
-- `CITATION.cff` now carries the article as `preferred-citation`; the DOI is added when the article
-  is published.
-- Commits after this tag touch documentation only, or belong to later development; `main` may run
-  ahead of the paper.
+---
 
 ## [0.1.1] — 2026-10-13
 
@@ -174,6 +201,6 @@ Initial release.
 - Five runnable examples with a fixed seed and no external data; two bundled UK Police
   open datasets.
 
-[1.0.0]: https://github.com/WuxbPy/asw_stclq/releases/tag/v1.0.0
+[1.0.1]: https://github.com/WuxbPy/asw_stclq/compare/v1.0.0...v1.0.1
 [0.1.1]: https://github.com/WuxbPy/asw_stclq/compare/v0.1.0...v0.1.1
 [0.1.0]: https://github.com/WuxbPy/asw_stclq/releases/tag/v0.1.0

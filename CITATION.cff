@@ -11,68 +11,63 @@ abstract: >-
   Li et al. (2025); please cite that paper as well when using it.
 type: software
 authors:
-
   - family-names: Wu
     given-names: Xibo
   - family-names: Wu
     given-names: Junqiang
-    license: MIT
-    version: 1.0.0
-    date-released: "2026-11-30"
-    repository-code: "https://github.com/WuxbPy/asw_stclq"
-    keywords:
+license: MIT
+version: 1.0.1
+date-released: "2026-12-04"
+repository-code: "https://github.com/WuxbPy/asw_stclq"
+keywords:
   - co-location quotient
   - spatial association
   - point pattern analysis
   - permutation test
   - fuzzy neighbourhood
   - spatial statistics
-    preferred-citation:
-      type: article
-      title: >-
-    Attribute-Similarity-Weighted Spatiotemporal Co-Location Quotient (ASW-STCLQ):
-    Measurement, Test Calibration, and Delineating the Incremental Value of
-    Attribute Similarity Weighting
-      authors:
-    - family-names: Wu
-      given-names: Xibo
-    - family-names: Wang
-      given-names: Xiangyu
-    - family-names: Wu
-      given-names: Junqiang
-    - family-names: Wang
-      given-names: Changjian
-    - family-names: Liu
-      given-names: Xiangjie
-    - family-names: Guo
-      given-names: Yuanyou
-    - family-names: Yao
-      given-names: Tianci
-    - family-names: Gong
-      given-names: Jiahao
-    - family-names: Shen
-      given-names: Chuhong
-    - family-names: Yan
-      given-names: Miao
-    - family-names: Zou
-      given-names: Xiaohua
-    - family-names: Wang
-      given-names: Yixiao
-      journal: ISPRS International Journal of Geo-Information
-      year: 2026
-      notes: >-
-      Accepted for publication. The DOI is added to this file as soon as the
-      article appears online; until then cite the release tag v1.0.0.
-      references:
+references:
   - type: article
     title: >-
-      Spatiotemporal co-location measurement, statistical inference, and
-      application for the social sciences: Based on ASW-STCLQ
-    url: "https://zsyyb.cn/abs/202610.00587"
-    note: >-
-      Methodological preprint (PSSXiv:202610.00587V1) describing the estimator,
-      the calibrated attribute-conditional permutation test and the
-      bandwidth-scale constraint.
+      Attribute-Similarity-Weighted Spatiotemporal Co-Location Quotient
+      (ASW-STCLQ): Measurement, Test Calibration, and Delineating the
+      Incremental Value of Attribute Similarity Weighting
+    authors:
+      - family-names: Wu
+        given-names: Xibo
+      - family-names: Wang
+        given-names: Xiangyu
+      - family-names: Wu
+        given-names: Junqiang
+      - family-names: Wang
+        given-names: Changjian
+      - family-names: Liu
+        given-names: Xiangjie
+      - family-names: Guo
+        given-names: Yuanyou
+      - family-names: Yao
+        given-names: Tianci
+      - family-names: Gong
+        given-names: Jiahao
+      - family-names: Shen
+        given-names: Chuhong
+      - family-names: Yan
+        given-names: Miao
+      - family-names: Zou
+        given-names: Xiaohua
+      - family-names: Wang
+        given-names: Yixiao
+    journal: ISPRS International Journal of Geo-Information
+    volume: 15
+    issue: 12
+    start: 544
+    year: 2026
+    doi: 10.3390/ijgi15120544
+    url: "https://doi.org/10.3390/ijgi15120544"
+    notes: >-
+      Methodological paper describing the estimator, the calibrated
+      attribute-conditional permutation test and the bandwidth-scale
+      constraint.
   - type: article
     title: >-
       Exploring the spatial association between spatial categorical data using
@@ -86,15 +81,15 @@ authors:
         given-names: Meiyi
       - family-names: Mai
         given-names: Xiongfa
-        journal: ISPRS International Journal of Geo-Information
-        volume: 14
-        issue: 8
-        start: 296
-        year: 2025
-        doi: 10.3390/ijgi14080296
-        notes: >-
-          Original FGWCLQ method, re-implemented by this package as the
-          fuzzy-membership component w_f.
+    journal: ISPRS International Journal of Geo-Information
+    volume: 14
+    issue: 8
+    start: 296
+    year: 2025
+    doi: 10.3390/ijgi14080296
+    notes: >-
+      Original FGWCLQ method, re-implemented by this package as the
+      fuzzy-membership component w_f.
   - type: software
     title: >-
       pySTCLQ (STCLQ-Plus): a spatio-temporal co-location quotient toolkit
@@ -106,14 +101,14 @@ authors:
         given-names: Wenfeng
       - family-names: Wu
         given-names: Xibo
-        version: 0.2.0
-        year: 2026
-        license: MIT
-        repository-code: "https://github.com/WuxbPy/pySTCLQ"
-        notes: >-
-          Independent Python implementation of the GTWCLQ statistic of Li et al.
-          (2022), with its own acceleration layer. The permutation-level
-          parallelism of this package follows the same "index the neighbourhood
-          once and reuse it across permutations" pattern; the two place the
-          parallel split differently, because only this package must cope with
-          pair weights that change under each permutation.
+    version: 0.2.0
+    year: 2026
+    license: MIT
+    repository-code: "https://github.com/WuxbPy/pySTCLQ"
+    notes: >-
+      Independent Python implementation of the GTWCLQ statistic of Li et al.
+      (2022), with its own acceleration layer. The permutation-level
+      parallelism of this package follows the same "index the neighbourhood
+      once and reuse it across permutations" pattern; the two place the
+      parallel split differently, because only this package must cope with
+      pair weights that change under each permutation.

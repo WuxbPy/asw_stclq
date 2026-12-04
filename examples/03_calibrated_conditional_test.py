@@ -4,11 +4,11 @@ Example 3: calibrated attribute-conditional permutation test (the core differenc
 
 Background
 ----------
-Under attribute weighting, the traditional "group-label permutation" test is **invalid** -- the Type I error rate can reach 0.30
-(nominal level 0.05). Reason: label permutation underestimates the null-distribution variance.
+Under attribute weighting, the traditional "group-label permutation" test is **invalid** -- at the nominal 0.05 level the Type I
+error rate rises to 0.145–0.175 (200 replications, 499 permutations). Reason: label permutation underestimates the null-distribution variance.
 
 This tool provides **attribute-conditional permutation**: it permutes the attribute columns while preserving the marginal distribution of the attributes and the spatial-weight geometry,
-restoring the test to the nominal level (measured ~0.02 in simulation) without loss of power.
+restoring the test to 0.015–0.050 without loss of power.
 
 This example runs both schemes side by side on the same data to show the difference between them.
 
@@ -111,7 +111,7 @@ def main():
     print("  - The Δ of the two schemes is identical (based on the same observation); the difference only shows up in the p-value.")
     print("  - In this example the conditional effect is strong, so both schemes detect the effect (and both hit the permutation floor).")
     print("    Their divergence appears **when the null hypothesis holds**: the naive label permutation underestimates the null-distribution variance,")
-    print("    so the Type I error rate can inflate to 0.30 (nominal 0.05), whereas attribute-conditional permutation restores it to 0.02.")
+    print("    so the Type I error rate at nominal 0.05 rises to 0.145–0.175, whereas attribute-conditional permutation restores it to 0.015–0.050.")
     print("    See the controlled simulation in Section 3.4 of the methodology paper.")
     print("  - Therefore, when reporting conditional localization results, use **attribute-conditional permutation** and also give the effect size Δ;")
     print("    Δ is the 'difference of local shares', which has a different dimension from 'co-location quotient within the subgroup'")

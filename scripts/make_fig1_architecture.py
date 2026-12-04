@@ -115,7 +115,7 @@ row_a = [
      C_CORE),
     ('fast.py', 'sparse neighbourhood\ncache + fused kernel\n+ permutation pool\n(int32 indices)',
      C_CORE_SP),
-    ('conditional.py', 'calibrated attribute-\nconditional permutation\n(Type I 0.30 → 0.02)',
+    ('conditional.py', 'calibrated attribute-\nconditional permutation\n(Type I 0.145–0.175\n→ 0.015–0.050 [1])',
      C_CORE),
     ('fuzzy.py', 'fuzzy membership w_f\nFGWCLQ rule of thumb\n(bounded support)',
      C_CORE_SP),

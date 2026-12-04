@@ -1,0 +1,194 @@
+{
+  "settings": {
+    "script": "scripts/calibration_validation.py",
+    "generated": "2026-12-02T13:18:13",
+    "python": "3.14.9",
+    "platform": "Linux-6.18.56-amd64-desktop-rolling-x86_64-with-glibc2.38",
+    "numpy": "2.4.6",
+    "seed": 2026,
+    "replications": 200,
+    "permutations": 499,
+    "alpha": 0.05,
+    "b_m": [
+      0.3,
+      1.5
+    ],
+    "b_s": 300.0,
+    "cutoff_factor": 3.0,
+    "theta_grid": [
+      0.0,
+      0.5,
+      1.0,
+      2.0
+    ],
+    "spatial_pattern": "3km x 3km uniform, A=200 C=200 B_bg=120",
+    "conditional_mechanism": "z in [7,10], 150m radius, Poisson(theta), sigma_eps=0.3",
+    "schemes": [
+      "label (naive, within source type)",
+      "attribute (full-point)"
+    ],
+    "elapsed_sec": 513.0
+  },
+  "results": [
+    {
+      "theta": 0.0,
+      "b_m": 0.3,
+      "scheme": "label",
+      "replications": 200,
+      "rejections": 45,
+      "rate": 0.225,
+      "ci_low": 0.17262283786915622,
+      "ci_high": 0.28774246538592035
+    },
+    {
+      "theta": 0.0,
+      "b_m": 0.3,
+      "scheme": "attribute",
+      "replications": 200,
+      "rejections": 12,
+      "rate": 0.06,
+      "ci_low": 0.0346518499012715,
+      "ci_high": 0.10193263530685089
+    },
+    {
+      "theta": 0.0,
+      "b_m": 1.5,
+      "scheme": "label",
+      "replications": 200,
+      "rejections": 43,
+      "rate": 0.215,
+      "ci_low": 0.16371792563672208,
+      "ci_high": 0.2770242977367209
+    },
+    {
+      "theta": 0.0,
+      "b_m": 1.5,
+      "scheme": "attribute",
+      "replications": 200,
+      "rejections": 11,
+      "rate": 0.055,
+      "ci_low": 0.030985020801370097,
+      "ci_high": 0.0957879244659355
+    },
+    {
+      "theta": 0.5,
+      "b_m": 0.3,
+      "scheme": "label",
+      "replications": 200,
+      "rejections": 200,
+      "rate": 1.0,
+      "ci_low": 0.9811539940816791,
+      "ci_high": 1.0
+    },
+    {
+      "theta": 0.5,
+      "b_m": 0.3,
+      "scheme": "attribute",
+      "replications": 200,
+      "rejections": 197,
+      "rate": 0.985,
+      "ci_low": 0.9568335194437211,
+      "ci_high": 0.9948858548155076
+    },
+    {
+      "theta": 0.5,
+      "b_m": 1.5,
+      "scheme": "label",
+      "replications": 200,
+      "rejections": 200,
+      "rate": 1.0,
+      "ci_low": 0.9811539940816791,
+      "ci_high": 1.0
+    },
+    {
+      "theta": 0.5,
+      "b_m": 1.5,
+      "scheme": "attribute",
+      "replications": 200,
+      "rejections": 191,
+      "rate": 0.955,
+      "ci_low": 0.9167024063390322,
+      "ci_high": 0.9761477282752958
+    },
+    {
+      "theta": 1.0,
+      "b_m": 0.3,
+      "scheme": "label",
+      "replications": 200,
+      "rejections": 200,
+      "rate": 1.0,
+      "ci_low": 0.9811539940816791,
+      "ci_high": 1.0
+    },
+    {
+      "theta": 1.0,
+      "b_m": 0.3,
+      "scheme": "attribute",
+      "replications": 200,
+      "rejections": 200,
+      "rate": 1.0,
+      "ci_low": 0.9811539940816791,
+      "ci_high": 1.0
+    },
+    {
+      "theta": 1.0,
+      "b_m": 1.5,
+      "scheme": "label",
+      "replications": 200,
+      "rejections": 200,
+      "rate": 1.0,
+      "ci_low": 0.9811539940816791,
+      "ci_high": 1.0
+    },
+    {
+      "theta": 1.0,
+      "b_m": 1.5,
+      "scheme": "attribute",
+      "replications": 200,
+      "rejections": 200,
+      "rate": 1.0,
+      "ci_low": 0.9811539940816791,
+      "ci_high": 1.0
+    },
+    {
+      "theta": 2.0,
+      "b_m": 0.3,
+      "scheme": "label",
+      "replications": 200,
+      "rejections": 200,
+      "rate": 1.0,
+      "ci_low": 0.9811539940816791,
+      "ci_high": 1.0
+    },
+    {
+      "theta": 2.0,
+      "b_m": 0.3,
+      "scheme": "attribute",
+      "replications": 200,
+      "rejections": 200,
+      "rate": 1.0,
+      "ci_low": 0.9811539940816791,
+      "ci_high": 1.0
+    },
+    {
+      "theta": 2.0,
+      "b_m": 1.5,
+      "scheme": "label",
+      "replications": 200,
+      "rejections": 200,
+      "rate": 1.0,
+      "ci_low": 0.9811539940816791,
+      "ci_high": 1.0
+    },
+    {
+      "theta": 2.0,
+      "b_m": 1.5,
+      "scheme": "attribute",
+      "replications": 200,
+      "rejections": 200,
+      "rate": 1.0,
+      "ci_low": 0.9811539940816791,
+      "ci_high": 1.0
+    }
+  ]
+}

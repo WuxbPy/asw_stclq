@@ -174,3 +174,55 @@ As a sanity check that the method, not the code, is the limit: cost tracks
 $\mathrm{nnz} = N\bar k$, not $N$. A small dataset analysed with an enormous bandwidth can
 therefore cost more than a much larger dataset analysed with a sensible one — the same
 $\rho$ criterion that makes a large bandwidth uninterpretable also makes it slow.
+
+---
+
+## 6. Repeated measurements (five repeats, fixed seed)
+
+Both benchmark scripts now accept `--repeats N`. The permutation seed is held fixed across
+repeats, so the reported min–max and sample SD describe **run-to-run timing noise only**,
+not cross-host variation. Machine-readable results are `docs/parallelism_repeats.json` and
+`docs/scaling_repeats.json`; the full report is `docs/parallelism_repeats.md`.
+
+Reproduce on this host:
+
+```bash
+OMP_NUM_THREADS=1 python scripts/verify_parallelism.py --permutations 30 --repeats 5 \
+  --workers 2 4 8 --out docs/parallelism_repeats.md --json-out docs/parallelism_repeats.json
+OMP_NUM_THREADS=1 python scripts/benchmark_scaling.py --points 139001 --repeats 5 \
+  --json-out docs/scaling_repeats.json
+```
+
+**Host.** AMD EPYC 7R13, 96 logical CPUs, Linux, Python 3.14.9, NumPy 2.4.6, SciPy 1.18.1,
+Numba 0.65.1. `OMP_NUM_THREADS=1` is required here because the default OpenMP runtime
+deadlocks after `fork`; the row-parallel Numba kernel still uses the 96 threads reported
+below. This is a third host, distinct both from the submitted host of Table 3 (24 threads)
+and from the verification host of §2 (20 cores).
+
+### 6.1 Parallel configurations (139,001 points, b = 100 m, 30 permutations × 5 repeats)
+
+| path | configuration | median ms/permutation | min–max | SD | bit-identical |
+|---|---|---:|---:|---:|:--:|
+| label | shipped default (96 row threads, `n_jobs=1`) | **52.52** | 52.22–53.14 | 0.36 | yes |
+| label | single-threaded baseline | 322.40 | 320.61–327.67 | 2.75 | yes |
+| label | 8 worker processes (`n_jobs=8`) | 58.40 | 55.74–62.01 | 2.67 | yes |
+| attribute | shipped default (96 row threads, `n_jobs=1`) | **58.42** | 57.71–58.78 | 0.43 | yes |
+| attribute | single-threaded baseline | 1,733.72 | 1,706.36–1,770.19 | 24.95 | yes |
+| attribute | 8 worker processes (`n_jobs=8`) | 253.73 | 252.42–268.82 | 7.30 | yes |
+
+Across the five repeats the default path varies by <1% (label SD 0.36 ms, attribute SD
+0.43 ms); every parallel run reproduces the serial permutation matrix bit-for-bit.
+
+### 6.2 Scaling design point (139,001 points, b = 100 m, 5 repeats)
+
+| item | median | SD | min–max |
+|---|---:|---:|---:|
+| `reference` backend, label permutation | 1,206.9 ms | 29.14 ms | — |
+| `asw_stclq`, label permutation | 54.78 ms | 0.89 ms | 54.25–56.58 ms |
+| `asw_stclq`, attribute-conditional permutation | 56.51 ms | 0.89 ms | — |
+| max abs. difference vs `reference` | 6.4×10⁻¹⁴ | — | — |
+
+**These numbers do not replace Table 3.** Absolute timings are host- and thread-count
+dependent (96 vs 24 JIT threads, Python 3.14 vs 3.10), and Table 3 remains a single
+measurement on the submitted host. What the repeats add is a stability statement for this
+host and a machine-readable record of the dispersion behind the reported speed-ups.

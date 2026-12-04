@@ -1,0 +1,123 @@
+{
+  "dataset": "Avon and Somerset (N = 139,001)",
+  "bandwidth_m": 100.0,
+  "permutations_per_measurement": 30,
+  "repeats": 5,
+  "numba_threads_at_start": 96,
+  "OMP_NUM_THREADS": "1",
+  "python": "3.14.9",
+  "cache_bytes": {
+    "indptr": 556008,
+    "indices": 284979944,
+    "weights_cached": 569959888,
+    "full_weights": 569959888,
+    "index_bytes_per_nnz": 8,
+    "total": 1425455728
+  },
+  "results": {
+    "label": [
+      {
+        "config": "shipped default (row-parallel, all cores)",
+        "identical": true,
+        "threads": 96,
+        "n_jobs": 1,
+        "ms": 52.52157270006137,
+        "min": 52.21849363333604,
+        "max": 53.14390280000225,
+        "sd": 0.36381678754534963
+      },
+      {
+        "config": "single-threaded baseline",
+        "identical": true,
+        "threads": 1,
+        "n_jobs": 1,
+        "ms": 322.40363263335894,
+        "min": 320.61000039999874,
+        "max": 327.67428630007396,
+        "sd": 2.752708032323966
+      },
+      {
+        "config": "2 worker processes",
+        "identical": true,
+        "threads": 1,
+        "n_jobs": 2,
+        "ms": 191.66903756668034,
+        "min": 180.61298276673674,
+        "max": 193.7306658333303,
+        "sd": 6.2775705592036255
+      },
+      {
+        "config": "4 worker processes",
+        "identical": true,
+        "threads": 1,
+        "n_jobs": 4,
+        "ms": 101.95487433338712,
+        "min": 99.59790633329249,
+        "max": 106.65447446675293,
+        "sd": 2.7842108348270895
+      },
+      {
+        "config": "8 worker processes",
+        "identical": true,
+        "threads": 1,
+        "n_jobs": 8,
+        "ms": 58.399741433216455,
+        "min": 55.73863843334645,
+        "max": 62.01071169998613,
+        "sd": 2.6654303298541313
+      }
+    ],
+    "attribute": [
+      {
+        "config": "shipped default (row-parallel, all cores)",
+        "identical": true,
+        "threads": 96,
+        "n_jobs": 1,
+        "ms": 58.42439446666201,
+        "min": 57.713932866681716,
+        "max": 58.77600109997729,
+        "sd": 0.4317954847363774
+      },
+      {
+        "config": "single-threaded baseline",
+        "identical": true,
+        "threads": 1,
+        "n_jobs": 1,
+        "ms": 1733.7157649667156,
+        "min": 1706.3627707999938,
+        "max": 1770.186829533365,
+        "sd": 24.953799542262704
+      },
+      {
+        "config": "2 worker processes",
+        "identical": true,
+        "threads": 1,
+        "n_jobs": 2,
+        "ms": 929.8616171667769,
+        "min": 905.072950466759,
+        "max": 947.9095044000132,
+        "sd": 15.516225544601186
+      },
+      {
+        "config": "4 worker processes",
+        "identical": true,
+        "threads": 1,
+        "n_jobs": 4,
+        "ms": 492.05380310001294,
+        "min": 482.25704206658213,
+        "max": 502.5004450665923,
+        "sd": 8.38801099457601
+      },
+      {
+        "config": "8 worker processes",
+        "identical": true,
+        "threads": 1,
+        "n_jobs": 8,
+        "ms": 253.73369466663763,
+        "min": 252.42403989990032,
+        "max": 268.82270783329056,
+        "sd": 7.304520046274478
+      }
+    ]
+  }
+}
