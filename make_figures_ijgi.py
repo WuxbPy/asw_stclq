@@ -2,6 +2,9 @@
 ASW-STCLQ 论文图件生成脚本（Figure 2 / Figure 3）
 ================================================
 
+注意：本脚本生成的是 IJGI 论文（Wu et al., 2026, 12(12):544）的 Figure 2 / Figure 3，
+      与 SoftwareX 稿件无关。SoftwareX 的 Figure 1–4 由 scripts/make_figures.py 生成。
+
 本脚本只从已保存的结果 CSV 绘图，不重跑任何模拟，因此可在秒级完成、
 且与论文正文表格数值严格一致。
 
@@ -21,7 +24,7 @@ ASW-STCLQ 论文图件生成脚本（Figure 2 / Figure 3）
 
 运行
 ----
-    python make_figures.py
+    python make_figures_ijgi.py
 
 输出
 ----
