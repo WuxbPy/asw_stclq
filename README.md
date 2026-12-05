@@ -347,6 +347,8 @@ If you use this software, please cite both the software itself and the methodolo
 The methodology paper describes the estimator, the calibrated attribute-conditional
 permutation test, and the bandwidth-scale constraint.
 
+Wu X, Wang X, Wu J, Wang C, Liu X, Guo Y, Yao T, Gong J, Shen C, Yan M, et al. Attribute-Similarity-Weighted Spatiotemporal Co-Location Quotient (ASW-STCLQ): Measurement, Test Calibration, and Delineating the Incremental Value of Attribute Similarity Weighting. ISPRS International Journal of Geo-Information. 2026; 15(12):544. https://doi.org/10.3390/ijgi15120544.
+
 ### Related software
 
 The GTWCLQ statistic implemented here follows Li et al. (2022); the FGWCLQ component
