@@ -96,8 +96,9 @@ def _reduce_weight_matrix(w, types):
     onehot[np.arange(n), types - 1] = 1.0
     pnw = onehot.T @ w @ onehot
     pn_den = onehot.T @ w.sum(axis=1)
-    p_b = onehot.sum(axis=0) / n
-    denom = pn_den[:, None] * p_b[None, :]
+    counts = onehot.sum(axis=0)
+    p_share = (counts[None, :] - np.eye(k)) / (n - 1)     # finite-sample p_{b|a}
+    denom = pn_den[:, None] * p_share
     with np.errstate(divide="ignore", invalid="ignore"):
         return np.where(denom > 0, pnw / denom, np.nan)
 

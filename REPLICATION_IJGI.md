@@ -23,7 +23,7 @@ Replication code for the paper:
 
 > **Attribute-Similarity-Weighted Spatiotemporal Co-Location Quotient (ASW-STCLQ): Measurement, Test Calibration, and Delineating the Incremental Value of Attribute Similarity Weighting**
 > Xibo Wu, Xiangyu Wang, Junqiang Wu, Changjian Wang, Xiangjie Liu, Yuanyou Guo, Tianci Yao, Jiahao Gong, Chuhong Shen, Miao Yan, Xiaohua Zou, Yixiao Wang
-> In press in *ISPRS International Journal of Geo-Information* (IJGI); the article DOI will be added here once it is published
+> *ISPRS International Journal of Geo-Information* 2026, **15**(12), 544. https://doi.org/10.3390/ijgi15120544
 > **Version 1.0.0** — tag [`v1.0.0`](https://github.com/WuxbPy/asw_stclq/releases/tag/v1.0.0), the immutable release used for every result in the paper
 
 This repository contains all code required to reproduce the simulation experiments (Section 3), the Chicago crime case study (Section 3.2), and the calibration test that is the methodological core of the paper (Section 2.3.3). The experiments added during revision — which respond directly to the reviewers — are in `revision2/` and are mapped below.

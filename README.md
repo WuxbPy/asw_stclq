@@ -205,6 +205,9 @@ bites harder than time.
 | Decide how far to truncate the kernel, and what that costs in $\bar\kappa$ | [`docs/cutoff_results.md`](docs/cutoff_results.md) |
 | Follow one number through the arithmetic by hand | [`docs/worked_example.md`](docs/worked_example.md) |
 | Understand the measured speed-ups and both baselines | [`docs/performance.md`](docs/performance.md), [`docs/parallelism_repeats.md`](docs/parallelism_repeats.md) |
+| Check the matched-host timings behind the comparison table | [`docs/external_timing.json`](docs/external_timing.json) |
+| Compare the local quotient with `sfdep` under identical weights | [`docs/sfdep_compare/summary.json`](docs/sfdep_compare/summary.json), [`scripts/sfdep_identical_weights.py`](scripts/sfdep_identical_weights.py), [`scripts/sfdep_local_compare.R`](scripts/sfdep_local_compare.R) |
+| Reproduce the observed-attribute contrast Δ and its permutation p-value | [`docs/chicago_delta.json`](docs/chicago_delta.json), [`scripts/chicago_permutations.py`](scripts/chicago_permutations.py) |
 | Know what the tool deliberately does not do | [`docs/limitations.md`](docs/limitations.md) |
 | See what changed between releases | [`CHANGELOG.md`](CHANGELOG.md) |
 | Read CSV / Parquet / GeoJSON / NPZ without writing a parser | [`src/asw_stclq/io.py`](src/asw_stclq/io.py) |
@@ -231,7 +234,12 @@ asw_stclq_en/
 ## Supported statistics
 
 All family members share a single engine; they differ only in which weight components
-are enabled — setting a component to 1 degenerates to the corresponding member.
+are enabled — setting a component to 1 degenerates to the corresponding member. The
+marginal share in the denominator is taken over the $N-1$ other points,
+$p_{B\mid A} = (N_B - \mathbf{1}[A=B])/(N-1)$ (the finite-sample convention of Leslie
+and Kronenfeld, `sfdep` and ArcGIS Pro), so the identity
+$\sum_B \mathrm{CLQ}_{AB}\,p_{B\mid A} = 1$ and the degeneration hold exactly; see
+[`docs/worked_example.md`](docs/worked_example.md).
 
 | Statistic | Spatial | Temporal | Attribute similarity | Fuzzy membership |
 |---|:--:|:--:|:--:|:--:|
@@ -344,6 +352,15 @@ The full list is in [`docs/limitations.md`](docs/limitations.md); the headlines:
 If you use this software, please cite both the software itself and the methodology paper
 (see [`CITATION.cff`](CITATION.cff)).
 
+**Methodology paper (companion IJGI article):**
+
+> Wu, Xibo, Xiangyu Wang, Junqiang Wu, Changjian Wang, Xiangjie Liu, Yuanyou Guo,
+> Tianci Yao, Jiahao Gong, Chuhong Shen, Miao Yan, Xiaohua Zou, and Yixiao Wang. 2026.
+> "Attribute-Similarity-Weighted Spatiotemporal Co-Location Quotient (ASW-STCLQ):
+> Measurement, Test Calibration, and Delineating the Incremental Value of Attribute
+> Similarity Weighting." *ISPRS International Journal of Geo-Information* 15, no. 12:
+> 544. <https://doi.org/10.3390/ijgi15120544>.
+
 The methodology paper describes the estimator, the calibrated attribute-conditional
 permutation test, and the bandwidth-scale constraint.
 
@@ -366,7 +383,7 @@ comparison.
 The replication material for the companion paper in *IJGI* — the simulation study, the
 revision experiments and the exported data — is kept in this repository at
 [`REPLICATION_IJGI.md`](REPLICATION_IJGI.md) and is pinned by the `v1.0.0` tag. This README
-describes the software release that accompanies the *SoftwareX* paper (`v1.0.1`).
+describes the software release that accompanies the *SoftwareX* paper (`v1.0.2`).
 
 ---
 

@@ -11,6 +11,56 @@ the code; `CITATION.cff` records the preferred citation.
 
 ---
 
+## [1.0.2] — 2026-12-23
+
+Revision release accompanying the second-revision manuscript (SOFTX-D-26-01444, revision
+R2). The estimator's marginal-share convention is tightened to the finite-sample form
+used by the reference implementations; point estimates move by at most 0.18 % (fourth
+decimal and beyond) and every permutation p-value is numerically unchanged. The
+observed-attribute example now uses the manuscript's 1,999 permutations by default, and
+the new comparison scripts/results accompany the response to the reviewers.
+
+### Changed
+
+- **Finite-sample marginal shares `p_{B|A}`.** The denominator now uses
+  `p_{B|A} = (N_B − 1[A = B])/(N − 1)` in `core.py` and `fast.py` (the same convention as
+  Leslie and Kronenfeld, `sfdep` and ArcGIS Pro), replacing `p_B = N_B/N`. With unit
+  weights over all `j ≠ i` the quotient equals 1 in every cell, so setting any weight
+  component to 1 now degenerates *exactly* to the corresponding family member, and
+  `Σ_B CLQ_AB p_{B|A} = 1` holds for any non-negative weight matrix. The large-sample
+  form `p_B = N_B/N` of the companion paper [1, Eq. (10)] differs by
+  `N/(N−1)` off the diagonal and by at most 1.5×10⁻⁴ relative on the Avon same-type
+  cells; reported values are unchanged at the reported precision and permutation
+  p-values are identical because `p_{B|A}` is fixed under both permutation schemes.
+- **Tests and worked example** updated to the finite-sample convention
+  (`tests/test_reference_definitions.py`, `tests/test_core.py`, `tests/test_fuzzy.py`,
+  `tests/test_spatial_kernels.py`, `docs/worked_example.md`); the hand-checkable
+  example now uses the 3×3 share matrix and the normalization identity is checked as
+  `Σ_B CLQ_AB p_{B|A}`.
+- **`examples/06_real_attributes_chicago.py`** accepts `--perms` and defaults to 1,999
+  permutations (the manuscript value; previously 49); it prints the definition of Δ.
+  Fig. 4 (`scripts/make_figures.py`) is regenerated with the 1,999-permutation label
+  (`p < 0.001`). `examples/01` and `05` print the normalization identity with `p_{B|A}`.
+- **`scripts/cutoff_sensitivity.py`** uses the finite-sample share in its reference
+  matrix.
+
+### Added
+
+- **Matched cross-implementation timing** (`scripts/benchmark_external_timing.py`,
+  `docs/external_timing.json`): `asw_stclq` and `pySTCLQ` measured on the same
+  96-vCPU host and configuration for the Table 4 permutation-test row.
+- **Identical-weight `sfdep` comparison** (`scripts/sfdep_identical_weights.py`,
+  `scripts/sfdep_local_compare.R`, `scripts/sfdep_compare_summary.py`,
+  `docs/sfdep_compare/`): with the toolkit's own neighbour list and weights exported to
+  `sfdep::local_colocation()`, the two packages agree pointwise to a maximum relative
+  difference of 5.9×10⁻¹⁵ across all 16 ordered type pairs under `p_{B|A}`.
+- **Chicago permutation record** (`scripts/chicago_permutations.py`,
+  `docs/chicago_delta.json`): 1,999 attribute-conditional permutations, Δ = +0.2058
+  (weighting off) and +0.3143 (on), 0 of 1,999 exceeding the observed contrast
+  (`p < 0.001`, floor 0.0005).
+
+---
+
 ## [1.0.1] — 2026-12-04
 
 Revision release accompanying the revised manuscript (SOFTX-D-26-01444, revision R1). No
@@ -201,6 +251,7 @@ Initial release.
 - Five runnable examples with a fixed seed and no external data; two bundled UK Police
   open datasets.
 
+[1.0.2]: https://github.com/WuxbPy/asw_stclq/compare/v1.0.1...v1.0.2
 [1.0.1]: https://github.com/WuxbPy/asw_stclq/compare/v1.0.0...v1.0.1
 [0.1.1]: https://github.com/WuxbPy/asw_stclq/compare/v0.1.0...v0.1.1
 [0.1.0]: https://github.com/WuxbPy/asw_stclq/releases/tag/v0.1.0
