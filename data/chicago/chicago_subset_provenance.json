@@ -1,5 +1,5 @@
 {
-  "source": "/media/wuxb/WuXB/\u7a7a\u95f4\u7edf\u8ba1\u4e0e\u8ba1\u91cf\u65b9\u6cd5/Co Location Quotient/2026/\u65f6\u7a7a\u534f\u540c\u533a\u4f4d\u71b5/chicago-crime-data/Crimes_-_2001_to_2023.csv",
+  "source": "Crimes_-_2001_to_2023.csv (Chicago Data Portal, 'Crimes - 2001 to Present'; downloaded 2025-12-16)",
   "source_bytes": 1851817099,
   "source_mtime": "2025-12-16",
   "script": "scripts/make_chicago_subset.py",

@@ -1,0 +1,35 @@
+{
+  "purpose": "Matched-configuration cross-implementation timing for Table 4 (reviewer R2-1)",
+  "host": "96-vCPU Linux node (AMD EPYC 7K62, 2 threads/core), Python 3.13.12, NumPy 2.5.5, SciPy 1.18.1, Numba 0.68.1, OMP_NUM_THREADS=1",
+  "dataset": "Avon and Somerset, N=139,001 points, bandwidth 100 m, Gaussian kernel, 3b cutoff, 199 label permutations, seed 42",
+  "scope": "Wall time of the whole permutation call; both packages rebuild the neighbour cache inside that call, so cache construction is included in both totals. pySTCLQ p-value convention is not used.",
+  "pySTCLQ": {
+    "version": "0.2.0 local snapshot, benchmark_for_softwarex.py",
+    "20_workers_s": [
+      25.116,
+      25.231,
+      30.385
+    ],
+    "20_workers_median_s": 25.231,
+    "20_workers_per_perm_ms": 126.2,
+    "1_worker_s": 236.539,
+    "all_vcpus_s": [
+      17.049,
+      13.698
+    ],
+    "all_vcpus_note": "n_jobs=-1 -> 96 worker processes; the earlier manuscript entry 13.7 s / 20 procs was this configuration mis-labelled"
+  },
+  "asw_stclq": {
+    "script": "scripts/benchmark_external_timing.py",
+    "20_workers_s": [
+      14.907,
+      17.812,
+      12.507
+    ],
+    "20_workers_median_s": 14.907,
+    "20_workers_per_perm_ms": 74.9,
+    "1_worker_1_thread_s": 78.181,
+    "1_worker_96_row_threads_s": 18.384,
+    "1_worker_96_row_threads_note": "single process, row-parallel Numba kernel on all 96 threads (NUMBA_NUM_THREADS unset); listed for reference, not the matched configuration"
+  }
+}

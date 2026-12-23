@@ -598,14 +598,14 @@ def _label_perm_chunk(task):
     first, last = task
     st = _WORKER_STATE
     indptr, indices, data = st['indptr'], st['indices'], st['data']
-    Y, Yt0, p_b, seeds = st['Y'], st['Yt0'], st['p_b'], st['seeds']
+    Y, Yt0, p_share, seeds = st['Y'], st['Yt0'], st['p_share'], st['seeds']
     n, K = st['n'], st['K']
     out = np.empty((last - first, K, K))
     Z = np.empty_like(Y)
     for t in range(last - first):
         pidx = np.random.default_rng(int(seeds[first + t])).permutation(n)
         _fused_matmul_serial_nb(indptr, indices, data, Y[pidx], Z)
-        out[t] = FastCLQv2._reduce_fast(Yt0[:, pidx], Z, p_b)
+        out[t] = FastCLQv2._reduce_fast(Yt0[:, pidx], Z, p_share)
     return first, out
 
 
@@ -615,7 +615,7 @@ def _attr_perm_chunk(task):
     st = _WORKER_STATE
     indptr, indices = st['indptr'], st['indices']
     attrs, attr_types, bws, ords = st['attributes'], st['attr_types'], st['bws'], st['ords']
-    Y, Yt, p_b, seeds = st['Y'], st['Yt'], st['p_b'], st['seeds']
+    Y, Yt, p_share, seeds = st['Y'], st['Yt'], st['p_share'], st['seeds']
     n, K = st['n'], st['K']
     cached = st.get('cache_weights', True)
     ws_sp = st['ws_sp'] if cached else None
@@ -633,7 +633,7 @@ def _attr_perm_chunk(task):
             _fused_recompute_serial_nb(indptr, indices, coords, slon, slat,
                                        st['bandwidth'], st['kernel_code'], st['eps'],
                                        st['fuzzy_d2'], A_perm, attr_types, bws, ords, Y, Z)
-        out[t] = FastCLQv2._reduce_fast(Yt, Z, p_b)
+        out[t] = FastCLQv2._reduce_fast(Yt, Z, p_share)
     return first, out
 
 
@@ -855,6 +855,22 @@ class FastCLQv2:
         return FastCLQv2._reduce(W @ Y, types, K)
 
     @staticmethod
+    def _share_matrix(counts, n):
+        """Finite-sample marginal shares p_{B|A} = (N_B - 1[A = B]) / (N - 1).
+
+        Rows index the source type A and columns the target type B, so the
+        same-type cell uses (N_A - 1)/(N - 1) and every off-diagonal cell uses
+        N_B/(N - 1).  This is the convention of Leslie and Kronenfeld (2011),
+        sfdep and ArcGIS Pro; with unit weights over all j != i it makes every
+        component-to-one setting reduce exactly to the corresponding member.
+        """
+        counts = np.asarray(counts, dtype=np.float64)
+        K = counts.size
+        if n <= 1:
+            return np.zeros((K, K), dtype=np.float64)
+        return (counts[None, :] - np.eye(K)) / (n - 1)
+
+    @staticmethod
     def _reduce(Z, types, K):
         """Reduce from Z (n x (K+1), last column is rowsum) to the K x K CLQ matrix."""
         n = types.size
@@ -862,8 +878,8 @@ class FastCLQv2:
         Yt[types - 1, np.arange(n)] = 1.0
         pnw = Yt @ Z[:, :K]
         pn_den = Yt @ Z[:, K]
-        p_b = Yt.sum(axis=1) / n
-        denom = pn_den[:, None] * p_b[None, :]
+        p_share = FastCLQv2._share_matrix(Yt.sum(axis=1), n)
+        denom = pn_den[:, None] * p_share
         with np.errstate(divide='ignore', invalid='ignore'):
             return np.where(denom > 0, pnw / denom, np.nan)
 
@@ -919,10 +935,10 @@ class FastCLQv2:
         Z = np.empty_like(Y)
 
         Yt0 = np.ascontiguousarray(Y[:, :K].T)      # K x n
-        p_b = Yt0.sum(axis=1) / n                   # permutation-invariant
+        p_share = self._share_matrix(Yt0.sum(axis=1), n)   # permutation-invariant
 
         self._pass(self.w_full, Y, Z)
-        obs = self._reduce_fast(Yt0, Z, p_b)
+        obs = self._reduce_fast(Yt0, Z, p_share)
 
         n_jobs = _resolve_n_jobs(self.n_jobs if n_jobs is None else n_jobs)
         t0 = time.perf_counter()
@@ -931,11 +947,11 @@ class FastCLQv2:
             for p in range(n_permutations):
                 pidx = np.random.default_rng(int(seeds[p])).permutation(n)
                 self._pass(self.w_full, Y[pidx], Z)
-                perm[p] = self._reduce_fast(Yt0[:, pidx], Z, p_b)
+                perm[p] = self._reduce_fast(Yt0[:, pidx], Z, p_share)
         else:
             _WORKER_STATE.clear()
             _WORKER_STATE.update(indptr=self.indptr, indices=self.indices,
-                                 data=self.w_full, Y=Y, Yt0=Yt0, p_b=p_b,
+                                 data=self.w_full, Y=Y, Yt0=Yt0, p_share=p_share,
                                  K=K, n=n, seeds=seeds)
             try:
                 perm = _run_chunks(_label_perm_chunk, n_permutations, n_jobs)
@@ -953,11 +969,11 @@ class FastCLQv2:
         return _numpy_fused_matmul(self.indptr, self.indices, data, Y, Z)
 
     @staticmethod
-    def _reduce_fast(Yt, Z, p_b):
-        """Fast reduction after precomputing Yt and p_b."""
+    def _reduce_fast(Yt, Z, p_share):
+        """Fast reduction after precomputing Yt and the finite-sample p_{B|A} matrix."""
         pnw = Yt @ Z[:, :-1]
         pn_den = Yt @ Z[:, -1]
-        denom = pn_den[:, None] * p_b[None, :]
+        denom = pn_den[:, None] * p_share
         with np.errstate(divide='ignore', invalid='ignore'):
             return np.where(denom > 0, pnw / denom, np.nan)
 
@@ -1038,10 +1054,10 @@ class FastCLQv2:
 
         Yt = np.zeros((K, n), dtype=np.float64)
         Yt[types - 1, np.arange(n)] = 1.0
-        p_b = Yt.sum(axis=1) / n
+        p_share = self._share_matrix(Yt.sum(axis=1), n)
 
         self._fused_attr_pass(self.attributes, Y, Z)
-        obs = self._reduce_fast(Yt, Z, p_b)
+        obs = self._reduce_fast(Yt, Z, p_share)
 
         n_jobs = _resolve_n_jobs(self.n_jobs if n_jobs is None else n_jobs)
         t0 = time.perf_counter()
@@ -1051,14 +1067,14 @@ class FastCLQv2:
                 A_perm = np.ascontiguousarray(
                     self.attributes[np.random.default_rng(int(seeds[p])).permutation(n)])
                 self._fused_attr_pass(A_perm, Y, Z)
-                perm[p] = self._reduce_fast(Yt, Z, p_b)
+                perm[p] = self._reduce_fast(Yt, Z, p_share)
         else:
             _WORKER_STATE.clear()
             _WORKER_STATE.update(
                 indptr=self.indptr, indices=self.indices, ws_sp=self.ws_sp,
                 attributes=self.attributes, attr_types=self.attr_types,
                 bws=self.attr_bandwidths, ords=self.ordinal_ranges,
-                Y=Y, Yt=Yt, p_b=p_b, K=K, n=n, seeds=seeds,
+                Y=Y, Yt=Yt, p_share=p_share, K=K, n=n, seeds=seeds,
                 cache_weights=self.cache_weights,
                 bandwidth=self.bandwidth, kernel_code=self.kernel_code, eps=self.eps,
                 fuzzy_d2=(self.fuzzy_outer_bandwidth or 0.0),

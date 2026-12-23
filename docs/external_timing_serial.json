@@ -1,0 +1,16 @@
+[
+  {
+    "implementation": "asw_stclq (local working copy)",
+    "dataset": "Avon and Somerset (shipped with asw_stclq)",
+    "n_points": 139001,
+    "bandwidth_m": 100.0,
+    "kernel": "gaussian (cutoff 3b)",
+    "permutations": 199,
+    "n_jobs": 1,
+    "seed": 42,
+    "t_global_with_cache_s": 55.715,
+    "t_perm_total_s": 78.181,
+    "t_perm_per_s": 0.3929,
+    "note": "monte_carlo_test_global rebuilds the neighbour cache internally, so t_perm_total includes cache construction, matching the convention used for the pySTCLQ row; label permutation only, attribute weights off."
+  }
+]

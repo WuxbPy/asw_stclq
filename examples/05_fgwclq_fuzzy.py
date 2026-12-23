@@ -137,9 +137,11 @@ def normalisation_identity(coords, types, attributes, d1, d2):
     model = ASW_STCLQ(attribute_specs=specs, use_attribute_weights=False,
                       fuzzy_outer_bandwidth=d2, diagnostics=False, verbose=False)
     mat = model.single_period_global_asw_stclq(coords, types, attributes, d1)["mc_gclq"]
-    p_b = np.array([np.mean(types == (b + 1)) for b in range(int(types.max()))])
-    print("\n[5] Normalisation identity sum_b CLQ_ab * p_b (fuzzy weights, should all be 1):")
-    print("    " + np.array2string(mat @ p_b, precision=10))
+    K = int(types.max())
+    counts = np.array([np.sum(types == (b + 1)) for b in range(K)], dtype=float)
+    p_share = (counts[None, :] - np.eye(K)) / (len(types) - 1)
+    print("\n[5] Normalisation identity sum_b CLQ_ab * p_{b|a} (fuzzy weights, should all be 1):")
+    print("    " + np.array2string((mat * p_share).sum(axis=1), precision=10))
 
 
 def main():

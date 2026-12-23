@@ -1,0 +1,15 @@
+{
+  "n": 2000,
+  "bandwidth_m": 300.0,
+  "seed": 2026,
+  "n_edges": 67834,
+  "nnz_per_point": 33.917,
+  "nsim": 9,
+  "counts": {
+    "1": 270,
+    "2": 105,
+    "3": 1209,
+    "4": 416
+  },
+  "sfdep_note": "nsim only drives sfdep simulated p-values; the LCLQ point values compared here do not depend on nsim"
+}

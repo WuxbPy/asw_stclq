@@ -56,10 +56,11 @@ def main():
     for i, row in enumerate(mat):
         print(f"{names[i]:>8s}" + "".join(f"{v:>10.3f}" for v in row))
 
-    # Normalization identity self-check: sum_b CLQ_ab * p_b = 1
-    p_b = np.array([np.mean(types == (b + 1)) for b in range(n_types)])
-    print("\nNormalization identity sum_b CLQ_ab*p_b (should all be 1):",
-          np.round(mat @ p_b, 10))
+    # Normalization identity self-check: sum_b CLQ_ab * p_{b|a} = 1
+    counts = np.array([np.sum(types == (b + 1)) for b in range(n_types)], dtype=float)
+    p_share = (counts[None, :] - np.eye(n_types)) / (len(types) - 1)
+    print("\nNormalization identity sum_b CLQ_ab*p_{b|a} (should all be 1):",
+          np.round((mat * p_share).sum(axis=1), 10))
 
     # Neighbourhood fraction rho -- a required parameter when reporting results
     n = len(coords)

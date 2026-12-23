@@ -10,8 +10,9 @@ Outputs (into ../figures/ relative to the repository root):
 Run:
     python scripts/make_figures.py
 
-All numbers in Fig. 4 come from `examples/06_real_attributes_chicago.py`
-(20,000-record subset, b=500 m, 49 permutations, seed 2026).
+All numbers in Fig. 4 come from `scripts/chicago_permutations.py`
+(20,000-record subset, b=500 m, 1,999 permutations, seed 2026; record in
+`docs/chicago_delta.json`).
 """
 from __future__ import annotations
 
@@ -176,7 +177,7 @@ def fig4():
                  'Chicago crime data, observed attributes',
                  fontsize=11, weight='bold', pad=12)
     ax.text(0.5, -0.18,
-            '20,000-record subset · b = 500 m · 49 permutations · seed 2026 · p = 0.020 (both)',
+            '20,000-record subset · b = 500 m · 1,999 permutations · seed 2026 · p < 0.001 (both)',
             transform=ax.transAxes, ha='center', va='top',
             fontsize=8.2, color='#555555')
     ax.text(0.5, 0.90,

@@ -1,0 +1,33 @@
+{
+  "dataset": "Chicago crime, 2015-2022, fixed-seed 100k subset",
+  "n_points": 20000,
+  "sample": "20,000 interactive subset",
+  "bandwidth_m": 500.0,
+  "seed": 2026,
+  "n_permutations": 1999,
+  "condition": "location_type = 'residence'",
+  "pair": "theft -> burglary",
+  "delta_definition": "mean local theft->burglary CLQ of theft points inside the condition minus the mean for theft points outside it",
+  "results": {
+    "off": {
+      "diff_obs": 0.20577408735862657,
+      "p_value": 0.0005,
+      "mean_in": 1.0690862438233737,
+      "mean_out": 0.8633121564647471,
+      "n_in": 1059.0,
+      "n_out": 5491.0,
+      "permute": "attribute",
+      "n_permutations": 1999.0
+    },
+    "on": {
+      "diff_obs": 0.31427626028566547,
+      "p_value": 0.0005,
+      "mean_in": 1.0052551495320636,
+      "mean_out": 0.6909788892463982,
+      "n_in": 1059.0,
+      "n_out": 5491.0,
+      "permute": "attribute",
+      "n_permutations": 1999.0
+    }
+  }
+}

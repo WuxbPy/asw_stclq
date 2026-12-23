@@ -159,6 +159,28 @@ _BOUNDED_SUPPORT_KERNELS = frozenset({'box', 'epanechnikov'})
 
 
 @jit(nopython=True, cache=True)
+def _finite_sample_share_nb(type_counts, n):
+    """Finite-sample shares p_{B|A} = (N_B - 1[A = B]) / (N - 1), as a (K, K) matrix."""
+    n_types = type_counts.shape[0]
+    out = np.zeros((n_types, n_types))
+    if n > 1:
+        inv_n1 = 1.0 / (n - 1)
+        for a in range(n_types):
+            for b in range(n_types):
+                out[a, b] = (type_counts[b] - (1.0 if a == b else 0.0)) * inv_n1
+    return out
+
+
+def _finite_sample_share(type_counts, n):
+    """NumPy twin of :func:`_finite_sample_share_nb` for the reference path."""
+    counts = np.asarray(type_counts, dtype=np.float64)
+    n_types = counts.shape[0]
+    if n <= 1:
+        return np.zeros((n_types, n_types), dtype=np.float64)
+    return (counts[None, :] - np.eye(n_types)) / (n - 1)
+
+
+@jit(nopython=True, cache=True)
 def _spatial_weight_nb(dist: float, bandwidth: float,
                        kernel_code: int, eps: float) -> float:
     """
@@ -1998,7 +2020,7 @@ class ASW_STCLQ(*_ASW_STCLQ_BASES):
         for i in range(n):
             t = int(types[i]) - 1
             type_counts[t] += 1
-        p_global = type_counts / n
+        p_global = _finite_sample_share_nb(type_counts, n)
         
         # convert the bandwidth to degrees (longitude and latitude handled separately)
         avg_lat = 0.0
@@ -2072,8 +2094,8 @@ class ASW_STCLQ(*_ASW_STCLQ_BASES):
         mc_gclq = np.zeros((n_types, n_types))
         for a2 in range(n_types):
             for b in range(n_types):
-                if pn_denominator[a2] > 1e-10 and p_global[b] > 1e-10:
-                    mc_gclq[a2, b] = pnw[a2, b] / pn_denominator[a2] / p_global[b]
+                if pn_denominator[a2] > 1e-10 and p_global[a2, b] > 1e-10:
+                    mc_gclq[a2, b] = pnw[a2, b] / pn_denominator[a2] / p_global[a2, b]
         
         return mc_gclq
     
@@ -2089,7 +2111,7 @@ class ASW_STCLQ(*_ASW_STCLQ_BASES):
         pn_denominator = np.zeros(n_types)
         
         type_counts = np.bincount(types.astype(int))[1:n_types+1]
-        p_global = type_counts / n
+        p_global = _finite_sample_share(type_counts, n)
         
         # compute the mean latitude; compute scale factors for longitude and latitude separately
         avg_lat = np.mean(coords[:, 1])
@@ -2143,8 +2165,8 @@ class ASW_STCLQ(*_ASW_STCLQ_BASES):
         mc_gclq = np.zeros((n_types, n_types))
         for a in range(n_types):
             for b in range(n_types):
-                if pn_denominator[a] > self.eps and p_global[b] > self.eps:
-                    mc_gclq[a, b] = pnw[a, b] / pn_denominator[a] / p_global[b]
+                if pn_denominator[a] > self.eps and p_global[a, b] > self.eps:
+                    mc_gclq[a, b] = pnw[a, b] / pn_denominator[a] / p_global[a, b]
         
         return mc_gclq
     
@@ -2233,7 +2255,7 @@ class ASW_STCLQ(*_ASW_STCLQ_BASES):
         for i in range(n):
             t = int(types[i]) - 1
             type_counts[t] += 1
-        p_global = type_counts / n
+        p_global = _finite_sample_share_nb(type_counts, n)
         
         # convert the bandwidth (longitude and latitude scaled separately, consistent with the global path)
         avg_lat = 0.0
@@ -2283,8 +2305,8 @@ class ASW_STCLQ(*_ASW_STCLQ_BASES):
             if total_weight > 1e-10:
                 for t in range(n_types):
                     local_prob = type_weights[t] / total_weight
-                    if p_global[t] > 1e-10:
-                        mc_lclq[i, source_type, t] = local_prob / p_global[t]
+                    if p_global[source_type, t] > 1e-10:
+                        mc_lclq[i, source_type, t] = local_prob / p_global[source_type, t]
         
         return mc_lclq
     
@@ -2299,7 +2321,7 @@ class ASW_STCLQ(*_ASW_STCLQ_BASES):
         mc_lclq = np.zeros((n, n_types, n_types))
         
         type_counts = np.bincount(types.astype(int))[1:n_types+1]
-        p_global = type_counts / n
+        p_global = _finite_sample_share(type_counts, n)
         
         tree = cKDTree(coords)
         avg_lat = np.mean(coords[:, 1])
@@ -2347,8 +2369,8 @@ class ASW_STCLQ(*_ASW_STCLQ_BASES):
             if total_weight > self.eps:
                 for t in range(n_types):
                     local_prob = type_weights[t] / total_weight
-                    if p_global[t] > self.eps:
-                        mc_lclq[i, source_type, t] = local_prob / p_global[t]
+                    if p_global[source_type, t] > self.eps:
+                        mc_lclq[i, source_type, t] = local_prob / p_global[source_type, t]
         
         return mc_lclq
     
@@ -2453,7 +2475,7 @@ class ASW_STCLQ(*_ASW_STCLQ_BASES):
         for i in range(n):
             t = int(types[i]) - 1
             type_counts[t] += 1
-        p_global = type_counts / n
+        p_global = _finite_sample_share_nb(type_counts, n)
         
         avg_lat = 0.0
         for i in range(n):
@@ -2521,8 +2543,8 @@ class ASW_STCLQ(*_ASW_STCLQ_BASES):
         mc_gclq = np.zeros((n_types, n_types))
         for a2 in range(n_types):
             for b in range(n_types):
-                if pn_denominator[a2] > 1e-10 and p_global[b] > 1e-10:
-                    mc_gclq[a2, b] = pnw[a2, b] / pn_denominator[a2] / p_global[b]
+                if pn_denominator[a2] > 1e-10 and p_global[a2, b] > 1e-10:
+                    mc_gclq[a2, b] = pnw[a2, b] / pn_denominator[a2] / p_global[a2, b]
         
         return mc_gclq
     
@@ -2540,7 +2562,7 @@ class ASW_STCLQ(*_ASW_STCLQ_BASES):
         pn_denominator = np.zeros(n_types)
         
         type_counts = np.bincount(types.astype(int))[1:n_types+1]
-        p_global = type_counts / n
+        p_global = _finite_sample_share(type_counts, n)
         
         tree = cKDTree(coords)
         avg_lat = np.mean(coords[:, 1])
@@ -2589,8 +2611,8 @@ class ASW_STCLQ(*_ASW_STCLQ_BASES):
         mc_gclq = np.zeros((n_types, n_types))
         for a in range(n_types):
             for b in range(n_types):
-                if pn_denominator[a] > self.eps and p_global[b] > self.eps:
-                    mc_gclq[a, b] = pnw[a, b] / pn_denominator[a] / p_global[b]
+                if pn_denominator[a] > self.eps and p_global[a, b] > self.eps:
+                    mc_gclq[a, b] = pnw[a, b] / pn_denominator[a] / p_global[a, b]
         
         return mc_gclq
     
@@ -2688,7 +2710,7 @@ class ASW_STCLQ(*_ASW_STCLQ_BASES):
         for i in range(n):
             t = int(types[i]) - 1
             type_counts[t] += 1
-        p_global = type_counts / n
+        p_global = _finite_sample_share_nb(type_counts, n)
         
         avg_lat = 0.0
         for i in range(n):
@@ -2743,8 +2765,8 @@ class ASW_STCLQ(*_ASW_STCLQ_BASES):
             if total_weight > 1e-10:
                 for t in range(n_types):
                     local_prob = type_weights[t] / total_weight
-                    if p_global[t] > 1e-10:
-                        mc_lclq[i, source_type, t] = local_prob / p_global[t]
+                    if p_global[source_type, t] > 1e-10:
+                        mc_lclq[i, source_type, t] = local_prob / p_global[source_type, t]
         
         return mc_lclq
     
@@ -2761,7 +2783,7 @@ class ASW_STCLQ(*_ASW_STCLQ_BASES):
         mc_lclq = np.zeros((n, n_types, n_types))
         
         type_counts = np.bincount(types.astype(int))[1:n_types+1]
-        p_global = type_counts / n
+        p_global = _finite_sample_share(type_counts, n)
         
         tree = cKDTree(coords)
         avg_lat = np.mean(coords[:, 1])
@@ -2812,8 +2834,8 @@ class ASW_STCLQ(*_ASW_STCLQ_BASES):
             if total_weight > self.eps:
                 for t in range(n_types):
                     local_prob = type_weights[t] / total_weight
-                    if p_global[t] > self.eps:
-                        mc_lclq[i, source_type, t] = local_prob / p_global[t]
+                    if p_global[source_type, t] > self.eps:
+                        mc_lclq[i, source_type, t] = local_prob / p_global[source_type, t]
         
         return mc_lclq
     

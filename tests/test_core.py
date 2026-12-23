@@ -37,7 +37,7 @@ def test_global_matrix_shape(model_factory, synth):
 
 def test_normalization_identity(model_factory, synth):
     """
-    The normalization identity of Table A1: for each row a, sum_b CLQ_ab * p_b = 1.
+    The normalization identity of Table A1: for each row a, sum_b CLQ_ab * p_{b|a} = 1.
 
     This identity is the criterion for race-free parallel accumulation; a violation means the accumulation logic is wrong.
     """
@@ -47,9 +47,10 @@ def test_normalization_identity(model_factory, synth):
 
     n = len(types)
     K = int(types.max())
-    p_b = np.array([np.sum(types == (b + 1)) / n for b in range(K)])
+    counts = np.array([np.sum(types == (b + 1)) for b in range(K)], dtype=float)
+    p_hat = (counts[None, :] - np.eye(K)) / (n - 1)     # p_{b|a}, finite-sample convention
 
-    lhs = mat @ p_b
+    lhs = (mat * p_hat).sum(axis=1)
     np.testing.assert_allclose(lhs, np.ones(K), rtol=0, atol=1e-8)
 
 

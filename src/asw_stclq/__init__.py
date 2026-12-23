@@ -105,7 +105,7 @@ from .io import (
 from .fast import FastCLQv2
 from .gtwclq import GTWCLQMatlabPort
 
-__version__ = "1.0.1"
+__version__ = "1.0.2"
 
 __all__ = [
     "ASW_STCLQ",

@@ -1,0 +1,5 @@
+n=2000
+nsim=99
+t_same_s=268.24
+t_diff_s=291.83
+sfdep=0.2.5

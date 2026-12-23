@@ -87,7 +87,8 @@ def reference_matrix(coords, types, attrs, bandwidth, kernel, cutoff_factor,
         wa = np.exp(-0.5 * ((z[:, None] - z[None, :]) / attr_bw) ** 2)
         w = w * wa
     n_type = int(types.max())
-    p_b = np.bincount(types - 1, minlength=n_type) / len(types)
+    counts = np.bincount(types - 1, minlength=n_type).astype(float)
+    p_share = (counts[None, :] - np.eye(n_type)) / (len(types) - 1)   # finite-sample p_{B|A}
     num = np.zeros((n_type, n_type))
     den = np.zeros(n_type)
     for a in range(n_type):
@@ -95,7 +96,7 @@ def reference_matrix(coords, types, attrs, bandwidth, kernel, cutoff_factor,
         for b in range(n_type):
             num[a, b] = w[np.ix_(src, np.where(types - 1 == b)[0])].sum()
         den[a] = w[src].sum()
-    clq = num / (den[:, None] * p_b[None, :])
+    clq = num / (den[:, None] * p_share)
     return clq, int((w > 0).sum())
 
 

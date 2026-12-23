@@ -87,11 +87,12 @@ def _brute_force_global(coords, types, bandwidth, d2=None):
     one_hot[np.arange(n), types - 1] = 1.0
     pnw = one_hot.T @ weight @ one_hot               # (k, k)
     pden = one_hot.T @ weight.sum(axis=1)            # (k,)
-    p_b = np.bincount(types, minlength=k + 1)[1:k + 1] / n
+    counts = np.bincount(types, minlength=k + 1)[1:k + 1].astype(float)
+    p_share = (counts[None, :] - np.eye(k)) / (n - 1)   # finite-sample p_{b|a}
 
     with np.errstate(divide='ignore', invalid='ignore'):
-        accumulated = np.where((pden[:, None] * p_b[None, :]) > 0,
-                               pnw / (pden[:, None] * p_b[None, :]), np.nan)
+        accumulated = np.where((pden[:, None] * p_share) > 0,
+                               pnw / (pden[:, None] * p_share), np.nan)
     return accumulated
 
 # ---------------------------------------------------------------------------

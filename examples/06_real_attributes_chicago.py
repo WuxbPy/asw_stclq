@@ -18,9 +18,11 @@ settings are printed at the head of the run so the example is self-documenting.
 
 Run:
     PYTHONPATH=src python examples/06_real_attributes_chicago.py
+    PYTHONPATH=src python examples/06_real_attributes_chicago.py --perms 1999
 """
 from __future__ import annotations
 
+import argparse
 from pathlib import Path
 
 import numpy as np
@@ -31,7 +33,7 @@ from asw_stclq import (ASW_STCLQ, AttributeSpec, AttributeType,
 
 DATA = Path(__file__).resolve().parents[1] / 'data' / 'chicago' / 'chicago_subset.csv'
 BANDWIDTH = 500.0                 # metres; main bandwidth in [1] §3.2
-N_PERMUTATIONS = 49               # keep the example interactive
+N_PERMUTATIONS = 1999             # matches the manuscript; override with --perms
 N_SAMPLE = 20_000                 # interactive subset of the 100k shipped file
 SEED = 2026
 
@@ -50,6 +52,13 @@ def load():
 
 
 def main():
+    global N_PERMUTATIONS
+    ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    ap.add_argument('--perms', type=int, default=N_PERMUTATIONS,
+                    help='attribute-conditional permutations (default 1999, the manuscript value)')
+    args = ap.parse_args()
+    N_PERMUTATIONS = args.perms
+
     df, coords, types, attrs = load()
     specs = [
         AttributeSpec('hour', AttributeType.CONTINUOUS, bandwidth=3.0),
@@ -60,7 +69,10 @@ def main():
     print(f"Chicago observed-attribute example: n={len(df):,} (interactive subset), bandwidth={BANDWIDTH:.0f} m")
     print("preprocessing: years 2015-2022, nine FBI classes, non-null coordinates/location;")
     print("attributes: hour (Gaussian b=3), arrest/domestic/location_type (indicator)")
-    print(f"permutations={N_PERMUTATIONS}, seed={SEED}\n")
+    print(f"permutations={N_PERMUTATIONS}, seed={SEED}")
+    print("Δ = mean local theft→burglary quotient over theft points with "
+          "location_type=residence minus the mean over the other theft points; "
+          "one-sided upper-tail attribute-conditional test p=(1+#{Δ_perm≥Δ_obs})/(B+1)\n")
 
     # FBI codes sorted lexicographically -> '06' (theft) = 5, '08B' (burglary) = 8
     src_type, tgt_type = 5, 8
