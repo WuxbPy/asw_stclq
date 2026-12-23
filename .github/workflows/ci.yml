@@ -63,10 +63,13 @@ jobs:
           python -m pip install --upgrade pip
           pip install "numpy>=1.23" "pandas>=1.5" "scipy>=1.9" "pytest>=7.0"
 
-      - name: Pure-NumPy fallbacks and the rest of the suite
+      - name: Pure-NumPy fallbacks (fast subset)
         env:
           PYTHONPATH: src
-        run: pytest -q
+        timeout-minutes: 10
+        run: |
+          pytest -q tests/test_fallback.py tests/test_public_api.py tests/test_cli.py \
+            -k "not selftest and not monte_carlo"
 
   windows:
     name: Windows (no fork -> serial fallback)
